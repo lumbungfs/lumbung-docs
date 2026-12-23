@@ -1,0 +1,103 @@
+---
+title: Pasang pakai Docker
+description: Build dan jalankan di server dengan Docker Compose.
+order: 3
+---
+
+Belum punya Docker? Ikuti [panduan resminya](https://docs.docker.com/engine/install/) untuk distro kamu. Pastikan `docker compose version` jalan.
+
+## 1. Siapkan folder
+
+Ambil kodenya di server, lalu buat folder untuk file kamu:
+
+```bash
+git clone https://github.com/lumbungfs/lumbung-api
+mkdir -p ~/storage
+id -u && id -g
+```
+
+Dua angka dari `id` dipakai di langkah 3. Biasanya `1000` dan `1000`.
+
+## 2. Isi password
+
+```bash
+cd lumbung-api
+cp .env.example .env
+chmod 600 .env
+nano .env
+```
+
+Isi `PASSWORD`, `JWT_SECRET`, dan `WEB_ORIGIN`. Kalau password mengandung `$` atau `#`, apit dengan kutip satu:
+
+```ini
+PASSWORD='rahasia$yang#panjang'
+```
+
+`APP_HOST`, `APP_PORT`, dan `STORAGE_MOUNTS` di file ini nggak dipakai, karena sudah diatur di `compose.yaml`.
+
+## 3. Sesuaikan compose.yaml
+
+Ada dua yang perlu dicek:
+
+```yaml
+user: "1000:1000"                 # hasil id -u dan id -g
+```
+
+```yaml
+- type: bind
+  source: /home/user/storage      # folder kamu di server
+  target: /data/hdd
+```
+
+`source` adalah folder asli di server. `target` adalah nama folder itu di dalam container, dan harus sama dengan yang ada di `STORAGE_MOUNTS`.
+
+## 4. Jalankan
+
+```bash
+docker compose up -d --build
+curl localhost:3003/ping
+```
+
+Kalau jawabannya berisi `pong`, API sudah jalan dan ikut nyala tiap server hidup. Lanjut ke [Buka dari luar rumah](/docs/cloudflare), atau [jalankan webnya](/docs/pasang#jalankan-web).
+
+Port 3003 sengaja cuma dibuka untuk server itu sendiri. Tunnel yang terpasang langsung di server tetap bisa memakai `http://localhost:3003`.
+
+## Menambah disk
+
+Disk eksternal harus [di-mount di server](/docs/disk) dulu. Setelah itu tambah satu volume dan satu nama di `compose.yaml`:
+
+```yaml
+environment:
+  STORAGE_MOUNTS: hdd:/data/hdd,ssd:/data/ssd
+volumes:
+  - type: bind
+    source: /mnt/ssd/lumbung
+    target: /data/ssd
+    bind:
+      create_host_path: false
+```
+
+Baris lain di bagian itu jangan dihapus. Terapkan dengan `docker compose up -d`.
+
+`create_host_path: false` membuat container menolak jalan kalau foldernya nggak ada. Tanpa itu, Docker membuat folder kosong dan file kamu tersimpan di disk sistem.
+
+## Perintah sehari-hari
+
+| Perintah | Fungsi |
+|---|---|
+| `docker compose logs -f` | Lihat log |
+| `docker compose up -d` | Terapkan perubahan `.env` atau `compose.yaml` |
+| `docker compose restart` | Restart |
+| `docker compose down` | Matikan. File kamu nggak ikut terhapus |
+
+## Update ke versi baru
+
+Di folder `lumbung-api`:
+
+```bash
+git pull --autostash
+docker compose build --pull
+docker compose up -d
+```
+
+`--autostash` menjaga perubahan kamu di `compose.yaml`. File `.env` nggak ikut berubah.
