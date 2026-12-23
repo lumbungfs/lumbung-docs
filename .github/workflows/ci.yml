@@ -16,4 +16,4 @@ jobs:
           bun-version: 1.3.5
       - run: bun install --frozen-lockfile
       - run: bun run check
-      - run: bun run build
+      - run: bun run test # builds the site first
