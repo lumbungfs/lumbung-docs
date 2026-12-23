@@ -39,11 +39,12 @@
     </dl>
 
     <section class="mt-20 max-w-2xl">
-      <h2 class="text-[26px] font-semibold tracking-[-0.025em]">Kirim, pasang, jalan</h2>
-      <p class="mt-2 text-[16px] leading-7 text-mute">Tanpa Docker, tiga perintah ini cukup setelah program dikirim ke server. Lebih suka container? Ikuti <a href="/docs/docker" class="text-accent underline underline-offset-3">cara Docker</a>.</p>
-      <pre class="mt-5"><code>sudo install -m 755 /tmp/storage-api /usr/local/bin/storage-api
-sudo systemctl enable --now storage-api
-curl localhost:3003/ping</code></pre>
+      <h2 class="text-[26px] font-semibold tracking-[-0.025em]">Isi password, jalan</h2>
+      <p class="mt-2 text-[16px] leading-7 text-mute">Dengan Docker, ambil dua file, isi password dan folder, lalu jalankan. Langkah lengkapnya di <a href="/docs/docker" class="text-accent underline underline-offset-3">cara Docker</a>, atau pilih <a href="/docs/pasang" class="text-accent underline underline-offset-3">tanpa Docker</a>.</p>
+      <pre class="mt-5"><code>curl -fLO https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/compose.yaml
+curl -fL https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/.env.example -o .env
+nano .env
+docker compose up -d</code></pre>
     </section>
   </div>
 </main>
