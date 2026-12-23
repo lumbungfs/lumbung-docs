@@ -1,0 +1,60 @@
+---
+title: Kalau ada masalah
+description: Mulai dari log, lalu cocokkan dengan gejalanya.
+order: 10
+---
+
+```bash
+systemctl status storage-api
+journalctl -u storage-api -n 50
+```
+
+Kalau pakai Docker:
+
+```bash
+docker compose ps
+docker compose logs --tail 50
+```
+
+## Service nggak mau jalan
+
+| Isi log | Penyebabnya |
+|---|---|
+| `217/USER` | `User` di file service nggak ada di server. Samakan dengan hasil `whoami`. |
+| `226/NAMESPACE` | Folder di `ReadWritePaths` nggak ada. Kalau folder itu di disk eksternal, cek apakah [disknya terpasang](/docs/disk). |
+| `PASSWORD is not set` | `/etc/storage-api.env` belum diisi. |
+| `address already in use` | Port 3003 dipakai program lain. Ganti `APP_PORT` dan rute tunnel. |
+
+## Container nggak mau jalan
+
+| Pesan | Penyebabnya |
+|---|---|
+| `bind source path does not exist` | Folder di `source` nggak ada, atau disknya belum terpasang. Setelah dibereskan, jalankan `docker compose up -d`. |
+| `port is already allocated` | Port 3003 dipakai program lain. Ganti jadi misalnya `127.0.0.1:3004:3003`, dan ganti juga rute tunnel. |
+| `permission denied` | `user` di `compose.yaml` beda dengan pemilik foldernya. Cek dengan `ls -ln`. |
+
+## Web bilang "Cannot open your files"
+
+Halaman itu mencoba lagi sendiri tiap 10 detik. Sambil menunggu, cek berurutan:
+
+1. Server nyala dan punya internet.
+2. `curl localhost:3003/ping` di server menjawab `pong`. Kalau nggak, lihat log API.
+3. Tunnel berstatus **Healthy** di dashboard Cloudflare.
+
+## Selalu balik ke halaman login
+
+- `WEB_ORIGIN` harus persis sama dengan alamat web, termasuk `https://`.
+- Web dan API harus satu domain.
+- Password atau `JWT_SECRET` baru saja diganti. Login ulang saja.
+
+## "The storage is full"
+
+Disk penuh. Cek dengan `df -h`, lalu hapus file atau tambah disk.
+
+## Video tampil sebagai ikon
+
+Tanpa Docker, pasang `ffmpeg` di server. Kalau sudah terpasang, mungkin video itu rusak atau formatnya nggak dikenali.
+
+## File ada di disk tapi nggak ketemu dicari
+
+File itu masuk bukan lewat Lumbung dan belum dicek. Restart API untuk mengecek sekarang juga.
