@@ -1,0 +1,139 @@
+---
+title: API
+description: Untuk bikin aplikasi atau skrip sendiri di atas Lumbung.
+order: 8
+---
+
+Semua jawaban berbentuk JSON, kecuali isi file. Contoh di sini memakai `$API` untuk alamat API dan `$TOKEN` untuk token login.
+
+## Login
+
+```bash
+curl -X POST $API/api/login -H "Content-Type: application/json" \
+  -d '{"password":"password-kamu"}'
+```
+
+Jawabannya berisi `token` yang berlaku 7 hari. Kirim di setiap permintaan:
+
+```bash
+curl "$API/api/files?storage=hdd&path=/" -H "Authorization: Bearer $TOKEN"
+```
+
+Browser nggak perlu token. Login juga memasang cookie untuk web di `WEB_ORIGIN`, dan `POST /api/logout` menghapusnya.
+
+## Alamat file
+
+Setiap file ditunjuk dengan dua hal: `storage`, yaitu nama di `STORAGE_MOUNTS`, dan `path`, yaitu letaknya di dalam penyimpanan itu, misalnya `/foto/bali.jpg`.
+
+## Melihat dan mencari
+
+| Alamat | Fungsi |
+|---|---|
+| `GET /api/` | Daftar penyimpanan, ukuran, dan sisa ruangnya |
+| `GET /api/files` | Isi satu folder. Butuh `storage`, dan `path` kalau bukan folder utama |
+| `GET /api/search` | Cari di indeks. `storage` boleh kosong untuk mencari di semuanya |
+| `GET /api/recent` | File terbaru. Butuh `storage` |
+| `POST /api/stats` | Jumlah file per kelompok ekstensi. Butuh `storage` |
+| `GET /api/reindex` | Cek ulang semua disk di belakang layar |
+
+`/api/files` dan `/api/search` menerima pilihan yang sama:
+
+| Parameter | Isi |
+|---|---|
+| `limit`, `offset` | Jumlah per halaman dan mulai dari urutan ke berapa |
+| `sort` | `newest`, `oldest`, `name-asc`, `name-desc`, atau `size`. Folder selalu di atas |
+| `ext` | Hanya ekstensi ini, misalnya `jpg,png` |
+| `type=folder` | Hanya folder |
+
+Khusus `/api/search` ada `q` untuk nama dan `days` untuk file beberapa hari terakhir. Isi `limit`, karena tanpa itu yang dijawab cuma jumlahnya.
+
+```bash
+curl "$API/api/search?q=liburan&limit=25&offset=0" -H "Authorization: Bearer $TOKEN"
+```
+
+```json
+{
+  "files": [
+    {
+      "name": "liburan.jpg",
+      "path": "foto/liburan.jpg",
+      "storage": "hdd",
+      "size": 204800,
+      "mod_time": "2026-12-20T09:30:00+07:00",
+      "is_dir": false,
+      "extension": "jpg"
+    }
+  ],
+  "total": 1,
+  "folders": 0
+}
+```
+
+`total` adalah jumlah semua hasil, termasuk folder. Ambil halaman berikutnya selama jumlah yang diterima masih di bawah `total`.
+
+## Mengambil file
+
+| Alamat | Fungsi |
+|---|---|
+| `GET /api/download` | Download file |
+| `GET /api/preview` | Buka di browser. Video bisa langsung diputar dan digeser |
+| `GET /api/preview?thumb=true` | Gambar kecil dari video. Butuh `ffmpeg` |
+
+Ketiganya butuh `storage` dan `path`. Tambahkan `v` berisi waktu ubah file supaya browser menyimpannya dan nggak minta ulang.
+
+## Mengubah file
+
+| Alamat | Isi |
+|---|---|
+| `POST /api/folder` | `storage`, `path` |
+| `PUT /api/rename` | `storage`, `old_path`, `new_path`. Dipakai juga untuk memindah |
+| `POST /api/copy` | `storage`, `old_path`, `new_path` |
+| `POST /api/duplicate` | `storage`, `path` |
+| `DELETE /api/delete` | `storage`, `path` di alamatnya |
+
+Selain `delete`, isinya dikirim sebagai JSON:
+
+```bash
+curl -X PUT $API/api/rename -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"storage":"hdd","old_path":"/lama.txt","new_path":"/arsip/baru.txt"}'
+```
+
+Rename, copy, dan duplicate nggak pernah menimpa file yang sudah ada.
+
+## Upload
+
+Untuk file di bawah 100 MB. `path` adalah folder tujuan, dan file dengan nama yang sama akan diganti.
+
+```bash
+curl -X POST "$API/api/upload?storage=hdd&path=/foto" \
+  -H "Authorization: Bearer $TOKEN" -F "file=@bali.jpg"
+```
+
+## Upload per bagian
+
+Untuk file besar. Potong file, lalu kirim berurutan ke `PUT /api/upload` dengan isi mentah.
+
+| Parameter | Isi |
+|---|---|
+| `storage`, `path` | Tujuan lengkap dengan nama file |
+| `id` | 16 sampai 64 huruf atau angka acak, sama untuk semua bagian |
+| `offset` | Posisi awal bagian ini, dalam byte |
+| `size` | Ukuran seluruh file, dalam byte |
+| `overwrite=true` | Ganti file yang sudah ada. Tanpa ini jawabannya `409` |
+
+File baru muncul di tujuan setelah bagian terakhir sampai, dan saat itu jawabannya berisi `"done": true`. Kalau satu bagian gagal, kirim ulang bagian itu dengan `offset` yang sama.
+
+## Kode error
+
+Isi error selalu `{"error": "penjelasan"}`.
+
+| Kode | Artinya |
+|---|---|
+| `400` | Permintaan salah atau kurang lengkap |
+| `401` | Belum login atau sesi habis |
+| `403` | Datang dari situs lain, atau server nggak punya izin ke file itu |
+| `404` | File, folder, atau penyimpanan nggak ada |
+| `409` | Nama sudah dipakai |
+| `429` | Terlalu banyak salah password. Tunggu satu menit |
+| `507` | Disk penuh |
