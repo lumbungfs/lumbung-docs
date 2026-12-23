@@ -1,0 +1,42 @@
+---
+title: Pemakaian sehari-hari
+description: Upload, cari, dan buka file lewat web.
+order: 7
+---
+
+## Upload
+
+Buka folder tujuan, lalu tekan **Add** atau seret file ke halaman. Untuk satu folder utuh, pilih **Add → Upload folder**.
+
+- File dikirim satu per satu, dan halaman boleh dipakai sambil menunggu.
+- Kalau nama file sudah ada, Lumbung tanya dulu mau diganti atau dilewati.
+- Kalau koneksi putus, upload dicoba lagi selama sekitar 40 detik. Kalau tetap gagal, ada tombol **Try again**.
+
+Jangan tutup tab sebelum upload selesai.
+
+## Cari
+
+Kotak pencarian mencari nama file dan folder di semua penyimpanan. Isi dokumen nggak ikut dicari.
+
+File yang di-upload lewat web langsung bisa dicari. File yang kamu salin lewat SSH atau Samba baru muncul setelah pengecekan berikutnya, lihat `SCAN_INTERVAL` di [Pengaturan](/docs/konfigurasi). File itu tetap langsung kelihatan kalau foldernya dibuka.
+
+File tersembunyi, folder seperti `node_modules`, dan file kode seperti `.js` atau `.json` nggak masuk pencarian.
+
+## Menu kiri
+
+**Recent**, **Photos**, **Videos**, **Music**, dan **Documents** mengumpulkan file dari semua folder. Untuk tahu letak aslinya, klik kanan lalu pilih **Show in folder**.
+
+## Tombol keyboard
+
+| Tombol | Fungsi |
+|---|---|
+| `/` | Ke kotak pencarian |
+| Panah | Pindah pilihan, atau ganti file saat preview terbuka |
+| `Enter` | Buka |
+| `F2` | Ganti nama |
+| `Delete` | Hapus |
+| `Esc` | Tutup atau batal pilih |
+
+## Menghapus
+
+File yang dihapus langsung hilang dari disk. Belum ada tempat sampah, jadi simpan cadangan untuk file yang penting.
