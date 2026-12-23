@@ -34,6 +34,10 @@ API juga mengalihkan pengunjung `http://` ke `https://`, tapi lebih baik sudah b
 
 Pastikan `APP_HOST=localhost` di [Pengaturan](/docs/konfigurasi). Dengan begitu API cuma bisa dicapai lewat tunnel. Kalau pakai Docker, `compose.yaml` bawaan sudah menutupnya.
 
+## 4. Pasang web
+
+API sudah bisa dicapai dari luar. Kalau tanpa Docker, lanjut [pasang webnya](/docs/web). Dengan Docker, webnya sudah ada di alamat tadi.
+
 ## Upload file besar
 
 Cloudflare paket gratis menolak kiriman di atas 100 MB. Web Lumbung otomatis memotong file jadi bagian 20 MB, jadi file besar tetap bisa. Kalau kamu bikin aplikasi sendiri, lihat [upload per bagian](/docs/api#upload-per-bagian).
