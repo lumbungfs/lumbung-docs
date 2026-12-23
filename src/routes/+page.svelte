@@ -13,7 +13,7 @@
 </script>
 
 <svelte:head>
-  <title>Lumbung: simpan file di server sendiri</title>
+  <title>Lumbung | Simpan file di server sendiri</title>
   <meta name="description" content="Penyimpanan file pribadi yang jalan di server rumah kamu dan dibuka lewat browser." />
 </svelte:head>
 
