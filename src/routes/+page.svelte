@@ -4,7 +4,7 @@
 
   const facts = [
     ['File tetap file biasa', 'Isinya disimpan di folder biasa di disk kamu. Berhenti pakai Lumbung pun semua file masih di tempatnya.'],
-    ['Dengan atau tanpa Docker', 'API-nya satu program 11 MB. Jalankan langsung lewat systemd, atau pakai Docker Compose.'],
+    ['Dengan atau tanpa Docker', 'API-nya satu program 11 MB. Jalankan langsung lewat systemd, atau pakai Docker Compose. Webnya bisa di Vercel atau Cloudflare.'],
     ['File besar aman', 'Upload dipotong per 20 MB dan dicoba lagi kalau koneksi putus, jadi batas 100 MB Cloudflare nggak jadi masalah.'],
     ['Cari dari nama', 'Nama file diindeks begitu masuk. Mencari di 100.000 file butuh sekitar 0,1 detik.'],
     ['Buka langsung di browser', 'Foto, video, musik, PDF, dan teks bisa dilihat tanpa di-download dulu.'],
