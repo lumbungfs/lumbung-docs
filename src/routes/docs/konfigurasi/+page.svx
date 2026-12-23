@@ -30,7 +30,8 @@ API menolak jalan kalau yang wajib masih kosong atau masih contoh.
 
 ## Kalau pakai Docker
 
-- `PASSWORD`, `JWT_SECRET`, `WEB_ORIGIN`, dan `SCAN_INTERVAL` diisi di file `.env` di folder `lumbung-api`.
+- `PASSWORD`, `JWT_SECRET`, `SCAN_INTERVAL`, `STORAGE_DIR`, `PUID`, dan `PGID` diisi di file `.env`.
+- `WEB_ORIGIN` nggak perlu diubah, karena web dan API ada di satu alamat.
 - `APP_HOST`, `APP_PORT`, dan `STORAGE_MOUNTS` diatur di `compose.yaml`. Biarkan `APP_HOST` kosong di sana, karena yang membatasi akses adalah bagian `ports`.
 - Terapkan perubahan dengan `docker compose up -d`.
 
