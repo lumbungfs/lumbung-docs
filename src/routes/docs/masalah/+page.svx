@@ -35,7 +35,7 @@ docker compose logs --tail 50
 
 ## Web bilang "Cannot open your files"
 
-Halaman itu mencoba lagi sendiri tiap 10 detik. Sambil menunggu, cek berurutan:
+Cek berurutan, lalu klik **Try again**:
 
 1. Server nyala dan punya internet.
 2. `curl localhost:3003/ping` di server menjawab `pong`. Kalau nggak, lihat log API.
