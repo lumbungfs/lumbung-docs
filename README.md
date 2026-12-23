@@ -13,6 +13,6 @@ Halaman docs baru: buat `src/routes/docs/<nama>/+page.svx` dengan `title`, `desc
 
 Warna, font, dan logo sama dengan aplikasinya di [lumbung-web](https://github.com/lumbungfs/lumbung-web).
 
-Situsnya di https://lumbungfs.rynds.my.id. `wrangler.jsonc` mengatur deploy ke Cloudflare: `bun run build`, lalu `bunx wrangler deploy`.
+Situsnya di https://lumbungfs.rynds.my.id. `vercel.json` mengatur deploy ke Vercel. Tiap push ke `main` langsung online setelah repo ini disambungkan di Vercel.
 
 `bun run test` mengecek situs jadinya: semua halaman terbuka, judul dan menu benar, nggak ada link mati, muat di HP, dan mode gelap diingat. Halaman baru ikut dites otomatis.
