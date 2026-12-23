@@ -1,7 +1,7 @@
 ---
 title: Kalau ada masalah
 description: Mulai dari log, lalu cocokkan dengan gejalanya.
-order: 10
+order: 11
 ---
 
 ```bash
@@ -41,10 +41,14 @@ Halaman itu mencoba lagi sendiri tiap 10 detik. Sambil menunggu, cek berurutan:
 2. `curl localhost:3003/ping` di server menjawab `pong`. Kalau nggak, lihat log API.
 3. Tunnel berstatus **Healthy** di dashboard Cloudflare.
 
+## "Cannot reach the server" saat login
+
+Kalau `/ping` di alamat API bisa dibuka tapi login gagal, berarti webnya belum diizinkan. Isi [`WEB_ORIGIN`](/docs/web#izinkan-web-login) dengan alamat web, lalu restart API.
+
 ## Selalu balik ke halaman login
 
 - `WEB_ORIGIN` harus persis sama dengan alamat web, termasuk `https://`.
-- Web dan API harus satu domain.
+- Web dan API harus satu domain. Alamat `vercel.app` dan `workers.dev` nggak bisa dipakai login.
 - Password atau `JWT_SECRET` baru saja diganti. Login ulang saja.
 
 ## "The storage is full"
