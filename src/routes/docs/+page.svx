@@ -1,0 +1,37 @@
+---
+title: Kenalan dulu
+description: Lumbung itu tempat nyimpan file di server kamu sendiri, dibuka lewat browser.
+order: 1
+---
+
+Lumbung terdiri dari dua bagian yang jalan terpisah.
+
+| Bagian | Tugasnya |
+|---|---|
+| **API** | Satu file program di server. Dia yang baca dan tulis file di disk, dan yang ngecek password. |
+| **Web** | Tampilan di browser. Semua datanya diambil dari API. |
+
+File kamu tetap file biasa di folder biasa. Nggak ada format khusus, jadi kalau suatu hari Lumbung nggak dipakai lagi, semua file masih ada di tempatnya.
+
+## Yang disimpan di luar file kamu
+
+API punya database kecil (SQLite) berisi nama, ukuran, dan tanggal file, supaya pencarian cepat. Ada juga gambar kecil untuk preview video. Dua-duanya cuma cache: kalau dihapus, dibuat lagi otomatis.
+
+## Yang kamu butuhkan
+
+- Server Linux 64-bit, Intel/AMD atau ARM.
+- [Bun](https://bun.sh) di laptop untuk menjalankan web.
+- Domain di Cloudflare kalau mau dibuka dari luar rumah.
+
+## Pilih cara pasang
+
+Dua-duanya menjalankan program yang sama. Pilih salah satu saja.
+
+| | [Tanpa Docker](/docs/pasang) | [Pakai Docker](/docs/docker) |
+|---|---|---|
+| Cocok kalau | Servernya khusus untuk ini, atau mau seringan mungkin | Sudah biasa pakai Docker |
+| Yang dibutuhkan | systemd di server, [Go](https://go.dev/dl/) di laptop | Docker dan Compose di server |
+| Build | Di laptop, lalu kirim satu file | Di server, otomatis |
+| Preview video | Pasang `ffmpeg` sendiri | Sudah termasuk |
+
+Mau simpan file di SSD atau HDD eksternal? [Mount disknya](/docs/disk) dulu, baru pasang Lumbung.
