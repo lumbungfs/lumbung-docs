@@ -10,16 +10,18 @@ Di dashboard Cloudflare, buka tunnel yang sudah terpasang di server dan tambah s
 
 | Kolom | Isi |
 |---|---|
-| Subdomain | `api-storage` |
+| Subdomain | `api-storage`, atau `storage` kalau pakai Docker |
 | Domain | domain kamu |
-| Service | `http://localhost:3003` |
+| Service | `http://localhost:3003`, atau `http://localhost:8080` kalau pakai Docker |
+
+Dengan Docker, satu rute itu sudah mencakup web dan API.
 
 Pakai subdomain satu tingkat seperti `api-storage.contoh.com`. Sertifikat gratis Cloudflare untuk tunnel nggak mencakup dua tingkat seperti `api.storage.contoh.com`.
 
 Cek dari luar:
 
 ```bash
-curl https://api-storage.contoh.com/ping
+curl https://api-storage.contoh.com/ping    # Docker: https://storage.contoh.com/ping
 ```
 
 ## 2. Wajibkan HTTPS
