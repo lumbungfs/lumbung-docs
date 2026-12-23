@@ -30,7 +30,19 @@ Dua-duanya menjalankan program yang sama. Pilih salah satu saja.
 |---|---|---|
 | Cocok kalau | Mau seringan mungkin | Mau paling cepat jadi |
 | Yang dibutuhkan | systemd | Docker dan Compose |
-| Web | Dijalankan terpisah, butuh [Bun](https://bun.sh) | Sudah termasuk |
+| Web | [Dipasang terpisah](/docs/web), misalnya di Vercel atau Cloudflare | Sudah termasuk |
 | Preview video | Pasang `ffmpeg` sendiri | Sudah termasuk |
 
 Mau simpan file di SSD atau HDD eksternal? [Mount disknya](/docs/disk) dulu, baru pasang Lumbung.
+
+## Di mana API bisa dipasang
+
+File disimpan di disk tempat API jalan, jadi yang dibutuhkan adalah mesin dengan disk tetap.
+
+| Tempat | Bisa? |
+|---|---|
+| PC, laptop bekas, atau mini PC di rumah | Paling cocok. Pakai Docker atau tanpa Docker |
+| VPS | Bisa, caranya sama. Perhatikan harga disknya |
+| Coolify, Dokploy, Portainer, atau NAS yang mendukung Docker | Seharusnya bisa dengan `compose.yaml`, tapi belum kami coba |
+| Railway, Render, Fly.io | Cuma kalau ditambah volume. Tanpa itu, file hilang tiap deploy |
+| Vercel, Netlify, Cloudflare Workers | Nggak bisa, karena nggak punya disk. Cocok untuk webnya saja |
