@@ -2,7 +2,7 @@
   import { page } from '$app/state';
 </script>
 
-<svelte:head><title>Halaman tidak ditemukan · Lumbung</title></svelte:head>
+<svelte:head><title>Halaman tidak ditemukan | Lumbung</title></svelte:head>
 
 <main class="min-h-[calc(100dvh-3.75rem)] bg-surface">
   <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8">
