@@ -59,19 +59,9 @@ sudo systemctl restart storage-api
 
 File, pengaturan, dan indeks pencarian nggak ikut berubah.
 
-## Jalankan web
+## Langkah berikutnya
 
-Jalankan di laptop. Isi `.env.local` dengan alamat API, lalu nyalakan:
-
-```bash
-git clone https://github.com/lumbungfs/lumbung-web
-cd lumbung-web
-echo "API_URL=https://api.contoh.com" > .env.local
-bun install
-bun run dev
-```
-
-Web terbuka di `http://localhost:5173`. Yang tampil adalah file asli di server, jadi hati-hati saat menghapus.
+API belum punya tampilan. [Buka dulu dari luar rumah](/docs/cloudflare), lalu [pasang webnya](/docs/web).
 
 ## Build sendiri
 
