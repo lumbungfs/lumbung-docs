@@ -1,0 +1,173 @@
+---
+title: Mount disk eksternal
+description: Supaya SSD atau HDD terpasang otomatis tiap server nyala.
+order: 4
+---
+
+Di Linux, disk harus di-mount ke sebuah folder sebelum bisa dipakai. Halaman ini memakai `/mnt/ssd`. Langkahnya sama untuk SSD, HDD, maupun flashdisk.
+
+## 1. Cari disknya
+
+Colok disk, lalu jalankan:
+
+```bash
+lsblk -f
+```
+
+Contoh hasilnya:
+
+```text
+NAME   FSTYPE LABEL UUID                                 MOUNTPOINTS
+sda
+├─sda1 vfat         7C1A-93F0                            /boot/efi
+└─sda2 ext4         0b6f2f0e-6d0b-4c58-9f0e-2f6c2a1d7e11 /
+sdb
+└─sdb1 ext4   data  3f9d1c52-8a47-4a0b-b1de-90c7a5e4d218
+```
+
+Yang punya `/` atau `/boot` adalah disk sistem, jangan disentuh. Di contoh ini disk eksternalnya `sdb1`. Kalau ragu, cabut disknya dan jalankan lagi, lalu lihat mana yang hilang.
+
+Catat **FSTYPE** dan **UUID**. Nama seperti `sdb1` bisa berubah tiap server nyala, sedangkan UUID nggak.
+
+## 2. Format, kalau perlu
+
+| FSTYPE | Artinya |
+|---|---|
+| `ext4` | Paling cocok kalau disk selalu di server. Lanjut ke langkah 3 |
+| `exfat` | Bisa dipakai. Pilih ini kalau disk sering dipindah ke Windows atau Mac. Lanjut ke langkah 3 |
+| `ntfs` | Bisa dipakai, tapi `ext4` lebih aman untuk jangka panjang. Lanjut ke langkah 3 |
+| Kosong | Belum diformat |
+
+**Format menghapus semua isi disk.** Lakukan cuma kalau disknya kosong atau isinya sudah disalin. Cek lagi namanya, karena salah nama berarti salah disk yang terhapus.
+
+Kalau sudah ada partisi seperti `sdb1`:
+
+```bash
+sudo mkfs.ext4 -L lumbung /dev/sdb1
+```
+
+Kalau disk baru dan belum ada partisinya, buat dulu:
+
+```bash
+sudo parted --script /dev/sdb mklabel gpt mkpart lumbung ext4 0% 100%
+sudo mkfs.ext4 -L lumbung /dev/sdb1
+```
+
+Setelah format, UUID-nya baru. Jalankan `lsblk -f` lagi dan catat.
+
+## 3. Pasang permanen
+
+Buat foldernya dan cadangkan file `fstab`, yaitu daftar disk yang dipasang saat server nyala:
+
+```bash
+sudo mkdir -p /mnt/ssd
+sudo cp /etc/fstab /etc/fstab.bak
+sudo nano /etc/fstab
+```
+
+Tambah **satu** baris di paling bawah sesuai FSTYPE. Ganti UUID dengan punya kamu.
+
+Untuk `ext4`:
+
+```text
+UUID=3f9d1c52-8a47-4a0b-b1de-90c7a5e4d218 /mnt/ssd ext4 defaults,nofail,x-systemd.device-timeout=10 0 2
+```
+
+Untuk `exfat`:
+
+```text
+UUID=6A1B-2C3D /mnt/ssd exfat defaults,nofail,x-systemd.device-timeout=10,uid=1000,gid=1000,umask=022 0 0
+```
+
+Untuk `ntfs`:
+
+```text
+UUID=01D9A7C2F3B4E560 /mnt/ssd ntfs3 defaults,nofail,x-systemd.device-timeout=10,uid=1000,gid=1000,umask=022 0 0
+```
+
+- `nofail` wajib ada. Tanpa itu, server bisa berhenti saat booting kalau disknya dicabut.
+- `uid` dan `gid` adalah hasil `id -u` dan `id -g`.
+
+## 4. Coba sebelum restart
+
+```bash
+sudo findmnt --verify
+sudo systemctl daemon-reload
+sudo mount -a
+findmnt /mnt/ssd
+```
+
+Kalau `findmnt /mnt/ssd` menampilkan disk kamu, berarti berhasil. Kalau kosong atau ada error, perbaiki dulu barisnya. Untuk kembali ke semula: `sudo cp /etc/fstab.bak /etc/fstab`.
+
+## 5. Buat folder untuk Lumbung
+
+```bash
+sudo mkdir -p /mnt/ssd/lumbung
+sudo chown "$(id -u):$(id -g)" /mnt/ssd/lumbung
+touch /mnt/ssd/lumbung/tes && rm /mnt/ssd/lumbung/tes && echo bisa ditulis
+```
+
+Di `exfat` dan `ntfs`, `chown` bisa ditolak. Abaikan saja, karena pemiliknya sudah diatur `uid` dan `gid`.
+
+Folder di dalam disk ini juga jadi pengaman. Kalau disk nggak terpasang, foldernya nggak ada, jadi Lumbung menolak jalan dan nggak diam-diam menyimpan ke disk sistem.
+
+Disknya sudah berisi file yang mau dibuka lewat Lumbung? Pindahkan ke folder itu, atau pakai `/mnt/ssd` langsung tanpa pengaman tadi.
+
+## 6. Sambungkan ke Lumbung
+
+### Tanpa Docker
+
+Tambah di `/etc/storage-api.env`. Nama di depan titik dua itu yang muncul di menu kiri:
+
+```ini
+STORAGE_MOUNTS=hdd:/home/user/storage,ssd:/mnt/ssd/lumbung
+```
+
+Lalu di `/etc/systemd/system/storage-api.service`:
+
+```ini
+[Unit]
+RequiresMountsFor=/mnt/ssd
+
+[Service]
+ReadWritePaths=/home/user/storage /mnt/ssd/lumbung
+```
+
+Cukup ubah barisnya di bagian yang sudah ada, lalu:
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl restart storage-api
+```
+
+### Pakai Docker
+
+Ikuti [Menambah disk](/docs/docker#menambah-disk) di halaman Docker.
+
+## 7. Tes restart
+
+```bash
+sudo reboot
+```
+
+Setelah server nyala lagi, `findmnt /mnt/ssd` harus tetap menampilkan disknya.
+
+## Mencabut disk
+
+Jangan langsung dicabut. Matikan Lumbung dulu, lalu lepas disknya:
+
+```bash
+sudo systemctl stop storage-api    # atau: docker compose down
+sudo umount /mnt/ssd
+```
+
+## Kalau gagal
+
+| Pesan | Artinya |
+|---|---|
+| `target is busy` | Masih ada program yang memakai disk. Cek dengan `sudo lsof +f -- /mnt/ssd` |
+| `already mounted` | Desktop sudah memasangnya di `/media` atau `/run/media`. Lepas dari sana dulu dengan `sudo umount` |
+| `wrong fs type` | FSTYPE di `fstab` nggak cocok dengan hasil `lsblk -f` |
+| `unknown filesystem type` | Kernel server belum mendukung format itu. Update sistem, atau pakai `ext4` |
+| `Permission denied` | Pemilik folder salah. Ulangi langkah 5, atau cek `uid` dan `gid` |
+| NTFS gagal atau cuma bisa dibaca | Disk belum dilepas dengan benar di Windows. Colok ke Windows, matikan Fast Startup, lalu shutdown biasa |
