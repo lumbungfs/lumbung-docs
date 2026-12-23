@@ -1,0 +1,89 @@
+---
+title: Pasang tanpa Docker
+description: Build di laptop, kirim satu file ke server, lalu jalankan lewat systemd.
+order: 2
+---
+
+Lebih suka container? Lihat [Pasang pakai Docker](/docs/docker).
+
+Contoh di halaman ini memakai `user@server`. Ganti dengan user dan alamat server kamu.
+
+## 1. Build di laptop
+
+Ambil kodenya:
+
+```bash
+git clone https://github.com/lumbungfs/lumbung-api
+cd lumbung-api
+```
+
+Cek dulu jenis server dengan `uname -m`: kalau jawabannya `aarch64`, ganti `amd64` jadi `arm64`.
+
+```powershell
+$env:CGO_ENABLED=0; $env:GOOS="linux"; $env:GOARCH="amd64"
+go build -trimpath -ldflags "-s -w" -o storage-api ./cmd/api
+Remove-Item Env:CGO_ENABLED, Env:GOOS, Env:GOARCH
+```
+
+Kirim hasilnya bareng file service dan contoh pengaturan:
+
+```bash
+scp storage-api deploy/storage-api.service .env.example user@server:/tmp/
+```
+
+## 2. Pasang di server
+
+```bash
+mkdir -p ~/storage
+sudo install -m 755 /tmp/storage-api /usr/local/bin/storage-api
+sudo install -m 644 /tmp/storage-api.service /etc/systemd/system/
+sudo install -m 600 /tmp/.env.example /etc/storage-api.env
+```
+
+Ada dua file yang perlu disesuaikan sebelum dijalankan:
+
+1. `/etc/storage-api.env`: isi password, kunci rahasia, dan folder penyimpanan. Penjelasannya di [Pengaturan](/docs/konfigurasi).
+2. `/etc/systemd/system/storage-api.service`: ganti `User` dengan user kamu, dan `ReadWritePaths` dengan folder penyimpanan yang sama. Untuk SSD atau HDD eksternal, lihat [Mount disk eksternal](/docs/disk).
+
+## 3. Jalankan
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now storage-api
+curl localhost:3003/ping
+```
+
+Kalau jawabannya berisi `pong`, API sudah jalan dan akan nyala sendiri tiap server hidup.
+
+## Preview video
+
+```bash
+sudo apt install ffmpeg
+```
+
+Tanpa `ffmpeg` semuanya tetap jalan, cuma video tampil sebagai ikon.
+
+## Update ke versi baru
+
+Build ulang seperti langkah 1, lalu:
+
+```bash
+scp storage-api user@server:/tmp/
+ssh -t user@server "sudo install -m 755 /tmp/storage-api /usr/local/bin/storage-api && sudo systemctl restart storage-api"
+```
+
+File, pengaturan, dan indeks pencarian nggak ikut berubah.
+
+## Jalankan web
+
+Jalankan di laptop. Isi `.env.local` dengan alamat API, lalu nyalakan:
+
+```bash
+git clone https://github.com/lumbungfs/lumbung-web
+cd lumbung-web
+echo "API_URL=https://api.contoh.com" > .env.local
+bun install
+bun run dev
+```
+
+Web terbuka di `http://localhost:5173`. Yang tampil adalah file asli di server, jadi hati-hati saat menghapus.
