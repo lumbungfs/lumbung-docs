@@ -21,7 +21,7 @@ SCAN_INTERVAL=6h
 | `PASSWORD` | Password untuk login. Wajib. Pakai yang panjang, minimal 12 karakter. |
 | `JWT_SECRET` | Kunci acak untuk sesi login. Wajib. Buat dengan `openssl rand -hex 32`. |
 | `STORAGE_MOUNTS` | Daftar penyimpanan, formatnya `nama:/folder`. Wajib. |
-| `APP_HOST` | `localhost` artinya cuma bisa dibuka lewat tunnel. Kalau kosong, semua perangkat di jaringan rumah bisa membuka API langsung tanpa HTTPS. |
+| `APP_HOST` | `localhost` artinya cuma bisa dibuka lewat tunnel. Kalau kosong, Lumbung juga bisa [dibuka dari jaringan rumah](/docs/pasang#buka-dari-jaringan-rumah), tanpa HTTPS. |
 | `APP_PORT` | Port API. Bawaannya `3003`. |
 | `WEB_ORIGIN` | Alamat web yang boleh login. Harus satu domain dengan API, misalnya `storage.contoh.com` dan `api-storage.contoh.com`. Lihat [Pasang web](/docs/web). |
 | `SCAN_INTERVAL` | Jarak antar pengecekan file yang masuk bukan lewat Lumbung. Minimal `1m`, bawaannya `6h`. |
