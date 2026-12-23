@@ -30,7 +30,7 @@ Dua-duanya menjalankan program yang sama. Pilih salah satu saja.
 |---|---|---|
 | Cocok kalau | Mau seringan mungkin | Mau paling cepat jadi |
 | Yang dibutuhkan | systemd | Docker dan Compose |
-| Web | [Dipasang terpisah](/docs/web), misalnya di Vercel atau Cloudflare | Sudah termasuk |
+| Web | Sudah termasuk. Bisa juga [ditaruh di Vercel atau Cloudflare](/docs/web) | Sudah termasuk |
 | Preview video | Pasang `ffmpeg` sendiri | Sudah termasuk |
 
 Mau simpan file di SSD atau HDD eksternal? [Mount disknya](/docs/disk) dulu, baru pasang Lumbung.
