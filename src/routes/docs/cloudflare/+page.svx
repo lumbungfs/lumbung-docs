@@ -32,11 +32,11 @@ API juga mengalihkan pengunjung `http://` ke `https://`, tapi lebih baik sudah b
 
 ## 3. Tutup jalur langsung
 
-Pastikan `APP_HOST=localhost` di [Pengaturan](/docs/konfigurasi). Dengan begitu API cuma bisa dicapai lewat tunnel. Kalau pakai Docker, `compose.yaml` bawaan sudah menutupnya.
+Pastikan `APP_HOST=localhost` di [Pengaturan](/docs/konfigurasi). Dengan begitu API cuma bisa dicapai lewat tunnel. Lewati kalau kamu mau [buka dari jaringan rumah](/docs/pasang#buka-dari-jaringan-rumah) juga. Kalau pakai Docker, `compose.yaml` bawaan sudah menutupnya.
 
-## 4. Pasang web
+## 4. Buka webnya
 
-API sudah bisa dicapai dari luar. Kalau tanpa Docker, lanjut [pasang webnya](/docs/web). Dengan Docker, webnya sudah ada di alamat tadi.
+Webnya sudah ada di alamat tadi. Kalau tanpa Docker dan mau web di alamat sendiri, [taruh di Vercel atau Cloudflare](/docs/web).
 
 ## Upload file besar
 
