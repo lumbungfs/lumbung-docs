@@ -1,34 +1,19 @@
 ---
 title: Pasang tanpa Docker
-description: Build di laptop, kirim satu file ke server, lalu jalankan lewat systemd.
+description: Download satu program, lalu jalankan lewat systemd.
 order: 2
 ---
 
 Lebih suka container? Lihat [Pasang pakai Docker](/docs/docker).
 
-Contoh di halaman ini memakai `user@server`. Ganti dengan user dan alamat server kamu.
+## 1. Download
 
-## 1. Build di laptop
-
-Ambil kodenya:
+Jalankan di server. Kalau `uname -m` menjawab `aarch64`, ganti `amd64` jadi `arm64`.
 
 ```bash
-git clone https://github.com/lumbungfs/lumbung-api
-cd lumbung-api
-```
-
-Cek dulu jenis server dengan `uname -m`: kalau jawabannya `aarch64`, ganti `amd64` jadi `arm64`.
-
-```powershell
-$env:CGO_ENABLED=0; $env:GOOS="linux"; $env:GOARCH="amd64"
-go build -trimpath -ldflags "-s -w" -o storage-api ./cmd/api
-Remove-Item Env:CGO_ENABLED, Env:GOOS, Env:GOARCH
-```
-
-Kirim hasilnya bareng file service dan contoh pengaturan:
-
-```bash
-scp storage-api deploy/storage-api.service .env.example user@server:/tmp/
+cd /tmp
+curl -fLO https://github.com/lumbungfs/lumbung-api/releases/latest/download/lumbung-api-linux-amd64.tar.gz
+tar -xzf lumbung-api-linux-amd64.tar.gz
 ```
 
 ## 2. Pasang di server
@@ -65,11 +50,11 @@ Tanpa `ffmpeg` semuanya tetap jalan, cuma video tampil sebagai ikon.
 
 ## Update ke versi baru
 
-Build ulang seperti langkah 1, lalu:
+Download lagi seperti langkah 1, lalu:
 
 ```bash
-scp storage-api user@server:/tmp/
-ssh -t user@server "sudo install -m 755 /tmp/storage-api /usr/local/bin/storage-api && sudo systemctl restart storage-api"
+sudo install -m 755 /tmp/storage-api /usr/local/bin/storage-api
+sudo systemctl restart storage-api
 ```
 
 File, pengaturan, dan indeks pencarian nggak ikut berubah.
@@ -87,3 +72,16 @@ bun run dev
 ```
 
 Web terbuka di `http://localhost:5173`. Yang tampil adalah file asli di server, jadi hati-hati saat menghapus.
+
+## Build sendiri
+
+Kalau lebih suka build dari kode, pakai [Go](https://go.dev/dl/) di laptop:
+
+```bash
+git clone https://github.com/lumbungfs/lumbung-api
+cd lumbung-api
+CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o storage-api ./cmd/api
+scp storage-api deploy/storage-api.service .env.example user@server:/tmp/
+```
+
+Di Windows, jalankan perintah itu di Git Bash.
