@@ -38,7 +38,7 @@ Web harus memakai **domain yang sama** dengan API, misalnya `https://storage.con
 | Deploy command | `npx wrangler deploy` |
 | Build variable | `VITE_API_URL` = `https://api-storage.contoh.com` |
 
-4. Setelah jadi, buka **Settings → Domains & Routes** dan tambahkan `storage.contoh.com`.
+4. Setelah jadi, buka tab **Domains → Add Domain** dan tambahkan `storage.contoh.com`.
 5. [Izinkan webnya login](#izinkan-web-login).
 
 ## Izinkan web login
