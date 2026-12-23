@@ -1,0 +1,37 @@
+---
+title: Buka dari luar rumah
+description: Pakai Cloudflare Tunnel, jadi nggak perlu buka port di router.
+order: 6
+---
+
+## 1. Tambah rute di tunnel
+
+Di dashboard Cloudflare, buka tunnel yang sudah terpasang di server dan tambah satu rute:
+
+| Kolom | Isi |
+|---|---|
+| Subdomain | `api-storage` |
+| Domain | domain kamu |
+| Service | `http://localhost:3003` |
+
+Pakai subdomain satu tingkat seperti `api-storage.contoh.com`. Sertifikat gratis Cloudflare untuk tunnel nggak mencakup dua tingkat seperti `api.storage.contoh.com`.
+
+Cek dari luar:
+
+```bash
+curl https://api-storage.contoh.com/ping
+```
+
+## 2. Wajibkan HTTPS
+
+Di dashboard Cloudflare, buka domain kamu, masuk ke **SSL/TLS → Edge Certificates**, lalu nyalakan **Always Use HTTPS**. Pengaturan ini berlaku untuk semua subdomain di domain itu.
+
+API juga mengalihkan pengunjung `http://` ke `https://`, tapi lebih baik sudah berhenti di Cloudflare.
+
+## 3. Tutup jalur langsung
+
+Pastikan `APP_HOST=localhost` di [Pengaturan](/docs/konfigurasi). Dengan begitu API cuma bisa dicapai lewat tunnel. Kalau pakai Docker, `compose.yaml` bawaan sudah menutupnya.
+
+## Upload file besar
+
+Cloudflare paket gratis menolak kiriman di atas 100 MB. Web Lumbung otomatis memotong file jadi bagian 20 MB, jadi file besar tetap bisa. Kalau kamu bikin aplikasi sendiri, lihat [upload per bagian](/docs/api#upload-per-bagian).
