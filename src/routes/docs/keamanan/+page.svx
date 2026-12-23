@@ -1,7 +1,7 @@
 ---
 title: Keamanan
 description: Apa yang sudah dijaga Lumbung, dan apa yang jadi bagian kamu.
-order: 9
+order: 10
 ---
 
 ## Yang sudah dijaga
@@ -20,8 +20,27 @@ order: 9
 1. Pakai password panjang yang nggak dipakai di tempat lain. Cuma itu yang menjaga file kamu dari internet.
 2. Tanpa Docker, set `APP_HOST=localhost`. Pakai Docker, biarkan `127.0.0.1` di bagian `ports`. Lihat [Pengaturan](/docs/konfigurasi).
 3. Nyalakan **Always Use HTTPS** di Cloudflare, lihat [Buka dari luar rumah](/docs/cloudflare).
-4. Build ulang dengan Go terbaru sesekali, karena tambalan keamanan ikut dari sana.
+4. Update ke versi baru sesekali, karena tambalan keamanan ikut dari sana.
 5. Buat cadangan. Lumbung bukan backup.
+
+## Cek sendiri
+
+Jalankan dari luar rumah, misalnya lewat internet HP. Ganti alamatnya dengan API kamu:
+
+```bash
+curl -s -o /dev/null -w "%{http_code}\n" "https://api-storage.contoh.com/api/files?storage=hdd&path=/"
+curl -s -o /dev/null -w "%{http_code}\n" http://api-storage.contoh.com/ping
+```
+
+Yang pertama harus `401`, artinya file terkunci tanpa login. Yang kedua harus `301` atau `308`, artinya dialihkan ke HTTPS.
+
+Lalu dari laptop di jaringan rumah, ini harus **gagal**:
+
+```bash
+curl --max-time 5 http://IP-SERVER:3003/ping
+```
+
+Kalau yang terakhir menjawab `pong`, API terbuka untuk semua perangkat di rumah. Isi `APP_HOST=localhost`.
 
 ## Mengeluarkan semua perangkat
 
