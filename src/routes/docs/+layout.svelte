@@ -11,7 +11,7 @@
 </script>
 
 <svelte:head>
-  <title>{current?.title} · Lumbung</title>
+  <title>{current?.title} | Lumbung</title>
   <meta name="description" content={current?.description} />
 </svelte:head>
 
