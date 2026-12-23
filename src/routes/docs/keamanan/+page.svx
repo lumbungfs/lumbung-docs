@@ -18,7 +18,7 @@ order: 10
 ## Bagian kamu
 
 1. Pakai password panjang yang nggak dipakai di tempat lain. Cuma itu yang menjaga file kamu dari internet.
-2. Tanpa Docker, set `APP_HOST=localhost`. Pakai Docker, biarkan `127.0.0.1` di bagian `ports`. Lihat [Pengaturan](/docs/konfigurasi).
+2. Tanpa Docker, set `APP_HOST=localhost`, kecuali kamu memang mau [buka dari jaringan rumah](/docs/pasang#buka-dari-jaringan-rumah). Pakai Docker, biarkan `127.0.0.1` di bagian `ports`. Lihat [Pengaturan](/docs/konfigurasi).
 3. Nyalakan **Always Use HTTPS** di Cloudflare, lihat [Buka dari luar rumah](/docs/cloudflare).
 4. Update ke versi baru sesekali, karena tambalan keamanan ikut dari sana.
 5. Buat cadangan. Lumbung bukan backup.
@@ -34,13 +34,13 @@ curl -s -o /dev/null -w "%{http_code}\n" http://api-storage.contoh.com/ping
 
 Yang pertama harus `401`, artinya file terkunci tanpa login. Yang kedua harus `301` atau `308`, artinya dialihkan ke HTTPS.
 
-Lalu dari laptop di jaringan rumah, ini harus **gagal**:
+Kalau `APP_HOST=localhost`, ini harus **gagal** dari laptop di jaringan rumah:
 
 ```bash
 curl --max-time 5 http://IP-SERVER:3003/ping
 ```
 
-Kalau yang terakhir menjawab `pong`, API terbuka untuk semua perangkat di rumah. Isi `APP_HOST=localhost`.
+Kalau menjawab `pong`, Lumbung terbuka untuk semua perangkat di rumah.
 
 ## Mengeluarkan semua perangkat
 
