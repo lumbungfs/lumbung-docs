@@ -20,7 +20,6 @@ API punya database kecil (SQLite) berisi nama, ukuran, dan tanggal file, supaya 
 ## Yang kamu butuhkan
 
 - Server Linux 64-bit, Intel/AMD atau ARM.
-- [Bun](https://bun.sh) di laptop untuk menjalankan web.
 - Domain di Cloudflare kalau mau dibuka dari luar rumah.
 
 ## Pilih cara pasang
@@ -29,9 +28,9 @@ Dua-duanya menjalankan program yang sama. Pilih salah satu saja.
 
 | | [Tanpa Docker](/docs/pasang) | [Pakai Docker](/docs/docker) |
 |---|---|---|
-| Cocok kalau | Servernya khusus untuk ini, atau mau seringan mungkin | Sudah biasa pakai Docker |
-| Yang dibutuhkan | systemd di server, [Go](https://go.dev/dl/) di laptop | Docker dan Compose di server |
-| Build | Di laptop, lalu kirim satu file | Di server, otomatis |
+| Cocok kalau | Mau seringan mungkin | Mau paling cepat jadi |
+| Yang dibutuhkan | systemd | Docker dan Compose |
+| Web | Dijalankan terpisah, butuh [Bun](https://bun.sh) | Sudah termasuk |
 | Preview video | Pasang `ffmpeg` sendiri | Sudah termasuk |
 
 Mau simpan file di SSD atau HDD eksternal? [Mount disknya](/docs/disk) dulu, baru pasang Lumbung.
