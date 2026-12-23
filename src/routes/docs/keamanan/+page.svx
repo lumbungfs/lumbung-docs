@@ -1,0 +1,28 @@
+---
+title: Keamanan
+description: Apa yang sudah dijaga Lumbung, dan apa yang jadi bagian kamu.
+order: 9
+---
+
+## Yang sudah dijaga
+
+- Semua alamat API butuh login, kecuali `/ping`, login, dan logout.
+- Salah password dibatasi 10 kali per menit.
+- Sesi berlaku 7 hari dan disimpan di cookie yang nggak bisa dibaca JavaScript.
+- Permintaan dari situs lain ditolak.
+- API cuma bisa mengakses folder di `STORAGE_MOUNTS`. Alamat seperti `../../etc` ditolak.
+- HTML dan SVG yang di-upload nggak pernah dijalankan browser, cuma bisa di-download.
+- systemd atau Docker membatasi API supaya cuma bisa menulis ke folder penyimpanan dan cache-nya.
+- File di browser disimpan sebagai cache pribadi, dan nggak pernah disimpan Cloudflare.
+
+## Bagian kamu
+
+1. Pakai password panjang yang nggak dipakai di tempat lain. Cuma itu yang menjaga file kamu dari internet.
+2. Tanpa Docker, set `APP_HOST=localhost`. Pakai Docker, biarkan `127.0.0.1` di bagian `ports`. Lihat [Pengaturan](/docs/konfigurasi).
+3. Nyalakan **Always Use HTTPS** di Cloudflare, lihat [Buka dari luar rumah](/docs/cloudflare).
+4. Build ulang dengan Go terbaru sesekali, karena tambalan keamanan ikut dari sana.
+5. Buat cadangan. Lumbung bukan backup.
+
+## Mengeluarkan semua perangkat
+
+Ganti `PASSWORD` atau `JWT_SECRET`, lalu restart. Semua sesi lama langsung nggak berlaku. Tombol **Log out** hanya mengeluarkan browser yang sedang dipakai.
