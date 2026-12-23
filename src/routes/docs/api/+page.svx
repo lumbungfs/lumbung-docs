@@ -1,7 +1,7 @@
 ---
 title: API
 description: Untuk bikin aplikasi atau skrip sendiri di atas Lumbung.
-order: 8
+order: 9
 ---
 
 Semua jawaban berbentuk JSON, kecuali isi file. Contoh di sini memakai `$API` untuk alamat API dan `$TOKEN` untuk token login.
