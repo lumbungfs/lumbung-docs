@@ -61,15 +61,37 @@ File, pengaturan, dan indeks pencarian nggak ikut berubah.
 
 ## Langkah berikutnya
 
-API belum punya tampilan. [Buka dulu dari luar rumah](/docs/cloudflare), lalu [pasang webnya](/docs/web).
+Webnya sudah ada di dalam program itu, tinggal pilih mau dibuka dari mana. Boleh dua-duanya:
+
+- [Dari jaringan rumah](#buka-dari-jaringan-rumah), tetap jalan waktu internet putus.
+- [Dari luar rumah](/docs/cloudflare), lewat Cloudflare Tunnel.
+
+## Buka dari jaringan rumah
+
+Kosongkan `APP_HOST` di `/etc/storage-api.env`:
+
+```ini
+APP_HOST=
+```
+
+```bash
+sudo systemctl restart storage-api
+hostname -I
+```
+
+Perintah terakhir menampilkan IP server. Dari HP atau laptop di WiFi yang sama, buka `http://IP-SERVER:3003`, misalnya `http://192.168.1.10:3003`. Kunci IP itu di pengaturan router supaya nggak berubah.
+
+Jalur ini tanpa HTTPS. Orang lain di WiFi yang sama bisa menyadap password, jadi pakai cuma di jaringan yang kamu percaya.
 
 ## Build sendiri
 
-Kalau lebih suka build dari kode, pakai [Go](https://go.dev/dl/) di laptop:
+Kalau lebih suka build dari kode, pakai [Go](https://go.dev/dl/), [Bun](https://bun.sh), dan [Node.js](https://nodejs.org) di laptop:
 
 ```bash
 git clone https://github.com/lumbungfs/lumbung-api
 cd lumbung-api
+git clone https://github.com/lumbungfs/lumbung-web ../lumbung-web
+bash deploy/web.sh ../lumbung-web
 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o storage-api ./cmd/api
 scp storage-api deploy/storage-api.service .env.example user@server:/tmp/
 ```
