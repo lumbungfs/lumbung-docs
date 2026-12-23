@@ -29,9 +29,9 @@ docker compose logs --tail 50
 
 | Pesan | Penyebabnya |
 |---|---|
-| `bind source path does not exist` | Folder di `source` nggak ada, atau disknya belum terpasang. Setelah dibereskan, jalankan `docker compose up -d`. |
-| `port is already allocated` | Port 3003 dipakai program lain. Ganti jadi misalnya `127.0.0.1:3004:3003`, dan ganti juga rute tunnel. |
-| `permission denied` | `user` di `compose.yaml` beda dengan pemilik foldernya. Cek dengan `ls -ln`. |
+| `bind source path does not exist` | Folder di `STORAGE_DIR` atau `source` nggak ada, atau disknya belum terpasang. Setelah dibereskan, jalankan `docker compose up -d`. |
+| `port is already allocated` | Port 3003 atau 8080 dipakai program lain. Ganti angka yang di tengah di `compose.yaml`, misalnya `127.0.0.1:8081:8080`, dan ganti juga rute tunnel. |
+| `permission denied` | `PUID` dan `PGID` di `.env` beda dengan pemilik foldernya. Cek dengan `ls -ln`. |
 
 ## Web bilang "Cannot open your files"
 
