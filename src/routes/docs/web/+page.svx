@@ -9,7 +9,8 @@ API tetap di server kamu, karena di situ filenya. Webnya cuma tampilan, jadi bol
 | Tempat | Cocok kalau |
 |---|---|
 | [Docker](/docs/docker) | API juga pakai Docker. Web sudah termasuk, lewati halaman ini |
-| [Vercel](#vercel) | Mau paling gampang |
+| [Server yang sama](/docs/pasang#buka-dari-jaringan-rumah) | Tanpa Docker, dibuka dari jaringan rumah. Web sudah termasuk |
+| [Vercel](#vercel) | Mau alamat sendiri untuk web, paling gampang |
 | [Cloudflare](#cloudflare) | Domain dan tunnel sudah di Cloudflare |
 | [Laptop sendiri](#coba-dari-laptop) | Cuma mau coba dulu |
 
