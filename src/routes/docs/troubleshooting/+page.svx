@@ -1,0 +1,65 @@
+---
+title: Troubleshooting
+search: Fix login, Docker and systemd errors
+description: Lumbung does not start or you cannot log in? Start with the log, then find the matching problem and its cause.
+order: 11
+---
+
+```bash
+systemctl status storage-api
+journalctl -u storage-api -n 50
+```
+
+With Docker:
+
+```bash
+docker compose ps
+docker compose logs --tail 50
+```
+
+## The service does not start
+
+| In the log | Cause |
+|---|---|
+| `217/USER` | The `User` in the service file does not exist on the server. Set it to the output of `whoami`. |
+| `226/NAMESPACE` | A folder in `ReadWritePaths` does not exist. If it is on an external disk, check that [the disk is mounted](/docs/disk). |
+| `PASSWORD is not set` | `/etc/storage-api.env` is not filled in yet. |
+| `address already in use` | Another program uses port 3003. Change `APP_PORT` and the tunnel route. |
+
+## The container does not start
+
+| Message | Cause |
+|---|---|
+| `bind source path does not exist` | The folder in `STORAGE_DIR` or `source` does not exist, or its disk is not mounted. Once that is fixed, run `docker compose up -d`. |
+| `port is already allocated` | Another program uses port 3003 or 8080. Change the middle number in `compose.yaml`, for example `127.0.0.1:8081:8080`, and change the tunnel route too. |
+| `permission denied` | `PUID` and `PGID` in `.env` do not match the owner of the folder. Check with `ls -ln`. |
+
+## The web says "Cannot open your files"
+
+Check these in order, then click **Try again**:
+
+1. The server is on and has internet.
+2. `curl localhost:3003/ping` on the server answers `pong`. If not, look at the API log.
+3. The tunnel is **Healthy** in the Cloudflare dashboard.
+
+## "Cannot reach the server" when logging in
+
+If `/ping` at the API address opens but logging in fails, the web is not allowed yet. Set [`WEB_ORIGIN`](/docs/web#allow-the-web-to-log-in) to the address of the web, then restart the API.
+
+## You keep returning to the login page
+
+- `WEB_ORIGIN` must be exactly the same as the web address, including `https://`.
+- The web and the API must be on the same domain. You cannot log in at a `vercel.app` or `workers.dev` address.
+- The password or `JWT_SECRET` was just changed. Log in again.
+
+## "The storage is full"
+
+The disk is full. Check with `df -h`, then delete files or add a disk.
+
+## Videos show up as an icon
+
+Without Docker, install `ffmpeg` on the server. If it is already installed, the video may be damaged or in an unknown format.
+
+## A file is on the disk but search does not find it
+
+The file arrived outside Lumbung and has not been checked yet. Restart the API to check right away.
