@@ -13,6 +13,7 @@
 <svelte:head>
   <title>{title}</title>
   <meta name="description" content={description} />
+  <meta name="robots" content="max-image-preview:large" />
   <link rel="canonical" href={url} />
   <link rel="alternate" hreflang="en" href={site + pathIn('en', path)} />
   <link rel="alternate" hreflang="id" href={site + pathIn('id', path)} />
