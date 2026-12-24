@@ -1,0 +1,49 @@
+---
+title: Everyday use
+search: Upload, search and open files in the browser
+description: Upload, search and open the files on your own server, in the browser or the Android app.
+order: 8
+---
+
+## Upload
+
+Open the folder you want to upload to, then press **Add** or drag files onto the page. For a whole folder, choose **Add → Upload folder**.
+
+- Files are sent one at a time, and you can keep using the page while you wait.
+- If a file name already exists, Lumbung asks whether to replace or skip it.
+- If the connection drops, the upload keeps retrying for about 40 seconds. If it still fails, there is a **Try again** button.
+
+Keep the tab open until the upload is done.
+
+## Search
+
+The search box looks through the names of files and folders in every storage. It does not search inside documents.
+
+Files uploaded through the web can be found right away. Files you copy over SSH or Samba appear after the next check, see `SCAN_INTERVAL` in [Configuration](/docs/configuration). You can always see them right away by opening their folder.
+
+Hidden files, folders like `node_modules`, and code files like `.js` or `.json` are left out of search.
+
+## The menu on the left
+
+**Recent**, **Photos**, **Videos**, **Music** and **Documents** gather files from all folders. To see where a file really is, right-click it and choose **Show in folder**.
+
+## Keyboard shortcuts
+
+| Key | What it does |
+|---|---|
+| `/` | Go to the search box |
+| Arrows | Move the selection, or change files while the preview is open |
+| `Enter` | Open |
+| `F2` | Rename |
+| `Delete` | Delete |
+| `Esc` | Close or clear the selection |
+
+## Android app
+
+Download the APK from the [releases page](https://github.com/lumbungfs/lumbung-app/releases/latest) and open it on your phone. Most phones need the file with `arm64-v8a` in its name, older ones `armeabi-v7a`. Android 8 or newer.
+
+Enter the address of your API and your password. It is the same address you use for `/ping`, see [Open it away from home](/docs/cloudflare).
+
+## Deleting
+
+Deleted files are gone from the disk immediately. There is no trash yet, so keep a backup of the files that matter.
