@@ -1,0 +1,44 @@
+---
+title: Buka dari luar rumah
+search: Akses server rumah pakai Cloudflare Tunnel
+description: Buka file dari luar rumah pakai Cloudflare Tunnel, jadi nggak perlu buka port di router.
+order: 6
+---
+
+## 1. Tambah rute di tunnel
+
+Di dashboard Cloudflare, buka tunnel yang sudah terpasang di server dan tambah satu rute:
+
+| Kolom | Isi |
+|---|---|
+| Subdomain | `api-storage`, atau `storage` kalau pakai Docker |
+| Domain | domain kamu |
+| Service | `http://localhost:3003`, atau `http://localhost:8080` kalau pakai Docker |
+
+Dengan Docker, satu rute itu sudah mencakup web dan API.
+
+Pakai subdomain satu tingkat seperti `api-storage.contoh.com`. Sertifikat gratis Cloudflare untuk tunnel nggak mencakup dua tingkat seperti `api.storage.contoh.com`.
+
+Cek dari luar:
+
+```bash
+curl https://api-storage.contoh.com/ping    # Docker: https://storage.contoh.com/ping
+```
+
+## 2. Wajibkan HTTPS
+
+Di dashboard Cloudflare, buka domain kamu, masuk ke **SSL/TLS → Edge Certificates**, lalu nyalakan **Always Use HTTPS**. Pengaturan ini berlaku untuk semua subdomain di domain itu.
+
+API juga mengalihkan pengunjung `http://` ke `https://`, tapi lebih baik sudah berhenti di Cloudflare.
+
+## 3. Tutup jalur langsung
+
+Pastikan `APP_HOST=localhost` di [Pengaturan](/id/docs/configuration). Dengan begitu API cuma bisa dicapai lewat tunnel. Lewati kalau kamu mau [buka dari jaringan rumah](/id/docs/install#buka-dari-jaringan-rumah) juga. Kalau pakai Docker, `compose.yaml` bawaan sudah menutupnya.
+
+## 4. Buka webnya
+
+Webnya sudah ada di alamat tadi. Kalau tanpa Docker dan mau web di alamat sendiri, [taruh di Vercel atau Cloudflare](/id/docs/web).
+
+## Upload file besar
+
+Cloudflare paket gratis menolak kiriman di atas 100 MB. Web Lumbung otomatis memotong file jadi bagian 20 MB, jadi file besar tetap bisa. Kalau kamu bikin aplikasi sendiri, lihat [upload per bagian](/id/docs/api#upload-per-bagian).
