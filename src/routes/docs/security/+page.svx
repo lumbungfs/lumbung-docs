@@ -1,0 +1,48 @@
+---
+title: Security
+search: How to secure a self-hosted file server
+description: How Lumbung protects the files on your server, what is up to you, and how to check it yourself.
+order: 10
+---
+
+## What Lumbung takes care of
+
+- Every API address needs a login, except `/ping`, login and logout.
+- Wrong passwords are limited to 10 per minute.
+- A session lasts 7 days and is kept in a cookie that JavaScript cannot read.
+- Requests from other sites are refused.
+- The API can only reach the folders in `STORAGE_MOUNTS`. Addresses such as `../../etc` are refused.
+- Uploaded HTML and SVG files are never run by the browser, they can only be downloaded.
+- systemd or Docker limits the API, so it can only write to the storage folders and its own cache.
+- Files in the browser are stored as a private cache, and Cloudflare never stores them.
+
+## What is up to you
+
+1. Use a long password that you use nowhere else. It is the only thing between your files and the internet.
+2. Without Docker, set `APP_HOST=localhost`, unless you do want to [open it from your home network](/docs/install#open-it-from-your-home-network). With Docker, keep `127.0.0.1` in the `ports` section. See [Configuration](/docs/configuration).
+3. Turn on **Always Use HTTPS** in Cloudflare, see [Open it away from home](/docs/cloudflare).
+4. Update to a new version now and then, because that is how you get security fixes.
+5. Make backups. Lumbung is not a backup.
+
+## Check it yourself
+
+Run this away from your home network, for example over mobile data. Replace the address with your own API:
+
+```bash
+curl -s -o /dev/null -w "%{http_code}\n" "https://api-storage.contoh.com/api/files?storage=hdd&path=/"
+curl -s -o /dev/null -w "%{http_code}\n" http://api-storage.contoh.com/ping
+```
+
+The first must answer `401`, which means your files are locked without a login. The second must answer `301` or `308`, which means it is sent on to HTTPS.
+
+With `APP_HOST=localhost`, this must **fail** from a laptop on your home network, with the IP address of your server in place of `IP-SERVER`:
+
+```bash
+curl --max-time 5 http://IP-SERVER:3003/ping
+```
+
+If it answers `pong`, Lumbung is open to every device in your home.
+
+## Log out every device
+
+Change `PASSWORD` or `JWT_SECRET`, then restart. All old sessions stop working at once. The **Log out** button only logs out the browser you are using.
