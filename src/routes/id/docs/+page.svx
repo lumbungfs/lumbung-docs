@@ -1,0 +1,49 @@
+---
+title: Kenalan dulu
+search: Penyimpanan file self-hosted untuk Linux
+description: Lumbung itu tempat nyimpan file di server Linux kamu sendiri, dibuka lewat browser atau aplikasi Android.
+order: 1
+---
+
+Lumbung terdiri dari dua bagian yang jalan terpisah.
+
+| Bagian | Tugasnya |
+|---|---|
+| **API** | Satu file program di server. Dia yang baca dan tulis file di disk, dan yang ngecek password. |
+| **Web** | Tampilan di browser. Semua datanya diambil dari API. |
+
+File kamu tetap file biasa di folder biasa. Nggak ada format khusus, jadi kalau suatu hari Lumbung nggak dipakai lagi, semua file masih ada di tempatnya.
+
+## Yang disimpan di luar file kamu
+
+API punya database kecil (SQLite) berisi nama, ukuran, dan tanggal file, supaya pencarian cepat. Ada juga gambar kecil untuk preview video. Dua-duanya cuma cache: kalau dihapus, dibuat lagi otomatis.
+
+## Yang kamu butuhkan
+
+- Server Linux 64-bit, Intel/AMD atau ARM.
+- Domain di Cloudflare kalau mau dibuka dari luar rumah.
+
+## Pilih cara pasang
+
+Dua-duanya menjalankan program yang sama. Pilih salah satu saja.
+
+| | [Tanpa Docker](/id/docs/install) | [Pakai Docker](/id/docs/docker) |
+|---|---|---|
+| Cocok kalau | Mau seringan mungkin | Mau paling cepat jadi |
+| Yang dibutuhkan | systemd | Docker dan Compose |
+| Web | Sudah termasuk. Bisa juga [ditaruh di Vercel atau Cloudflare](/id/docs/web) | Sudah termasuk |
+| Preview video | Pasang `ffmpeg` sendiri | Sudah termasuk |
+
+Mau simpan file di SSD atau HDD eksternal? [Mount disknya](/id/docs/disk) dulu, baru pasang Lumbung.
+
+## Di mana API bisa dipasang
+
+File disimpan di disk tempat API jalan, jadi yang dibutuhkan adalah mesin dengan disk tetap.
+
+| Tempat | Bisa? |
+|---|---|
+| PC, laptop bekas, atau mini PC di rumah | Paling cocok. Pakai Docker atau tanpa Docker |
+| VPS | Bisa, caranya sama. Perhatikan harga disknya |
+| Coolify, Dokploy, Portainer, atau NAS yang mendukung Docker | Seharusnya bisa dengan `compose.yaml`, tapi belum kami coba |
+| Railway, Render, Fly.io | Cuma kalau ditambah volume. Tanpa itu, file hilang tiap deploy |
+| Vercel, Netlify, Cloudflare Workers | Nggak bisa, karena nggak punya disk. Cocok untuk webnya saja |
