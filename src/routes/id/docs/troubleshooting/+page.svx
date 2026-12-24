@@ -1,0 +1,65 @@
+---
+title: Kalau ada masalah
+search: Mengatasi error login, Docker, dan systemd
+description: Lumbung nggak mau jalan atau nggak bisa login? Mulai dari log, lalu cocokkan dengan gejalanya.
+order: 11
+---
+
+```bash
+systemctl status storage-api
+journalctl -u storage-api -n 50
+```
+
+Kalau pakai Docker:
+
+```bash
+docker compose ps
+docker compose logs --tail 50
+```
+
+## Service nggak mau jalan
+
+| Isi log | Penyebabnya |
+|---|---|
+| `217/USER` | `User` di file service nggak ada di server. Samakan dengan hasil `whoami`. |
+| `226/NAMESPACE` | Folder di `ReadWritePaths` nggak ada. Kalau folder itu di disk eksternal, cek apakah [disknya terpasang](/id/docs/disk). |
+| `PASSWORD is not set` | `/etc/storage-api.env` belum diisi. |
+| `address already in use` | Port 3003 dipakai program lain. Ganti `APP_PORT` dan rute tunnel. |
+
+## Container nggak mau jalan
+
+| Pesan | Penyebabnya |
+|---|---|
+| `bind source path does not exist` | Folder di `STORAGE_DIR` atau `source` nggak ada, atau disknya belum terpasang. Setelah dibereskan, jalankan `docker compose up -d`. |
+| `port is already allocated` | Port 3003 atau 8080 dipakai program lain. Ganti angka yang di tengah di `compose.yaml`, misalnya `127.0.0.1:8081:8080`, dan ganti juga rute tunnel. |
+| `permission denied` | `PUID` dan `PGID` di `.env` beda dengan pemilik foldernya. Cek dengan `ls -ln`. |
+
+## Web bilang "Cannot open your files"
+
+Cek berurutan, lalu klik **Try again**:
+
+1. Server nyala dan punya internet.
+2. `curl localhost:3003/ping` di server menjawab `pong`. Kalau nggak, lihat log API.
+3. Tunnel berstatus **Healthy** di dashboard Cloudflare.
+
+## "Cannot reach the server" saat login
+
+Kalau `/ping` di alamat API bisa dibuka tapi login gagal, berarti webnya belum diizinkan. Isi [`WEB_ORIGIN`](/id/docs/web#izinkan-web-login) dengan alamat web, lalu restart API.
+
+## Selalu balik ke halaman login
+
+- `WEB_ORIGIN` harus persis sama dengan alamat web, termasuk `https://`.
+- Web dan API harus satu domain. Alamat `vercel.app` dan `workers.dev` nggak bisa dipakai login.
+- Password atau `JWT_SECRET` baru saja diganti. Login ulang saja.
+
+## "The storage is full"
+
+Disk penuh. Cek dengan `df -h`, lalu hapus file atau tambah disk.
+
+## Video tampil sebagai ikon
+
+Tanpa Docker, pasang `ffmpeg` di server. Kalau sudah terpasang, mungkin video itu rusak atau formatnya nggak dikenali.
+
+## File ada di disk tapi nggak ketemu dicari
+
+File itu masuk bukan lewat Lumbung dan belum dicek. Restart API untuk mengecek sekarang juga.
