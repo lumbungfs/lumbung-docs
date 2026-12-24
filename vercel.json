@@ -3,5 +3,12 @@
   "framework": null,
   "buildCommand": "bun run build",
   "outputDirectory": "build",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/docs/pasang", "destination": "/id/docs/install", "permanent": true },
+    { "source": "/docs/konfigurasi", "destination": "/id/docs/configuration", "permanent": true },
+    { "source": "/docs/pemakaian", "destination": "/id/docs/usage", "permanent": true },
+    { "source": "/docs/keamanan", "destination": "/id/docs/security", "permanent": true },
+    { "source": "/docs/masalah", "destination": "/id/docs/troubleshooting", "permanent": true }
+  ]
 }
