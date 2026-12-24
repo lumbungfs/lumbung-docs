@@ -1,0 +1,80 @@
+---
+title: Pasang web
+search: Pasang web di Vercel atau Cloudflare
+description: Pasang web Lumbung di Vercel, Cloudflare, Docker, atau laptop sendiri. File kamu tetap di server.
+order: 7
+---
+
+API tetap di server kamu, karena di situ filenya. Webnya cuma tampilan, jadi boleh ditaruh di mana saja.
+
+| Tempat | Cocok kalau |
+|---|---|
+| [Docker](/id/docs/docker) | API juga pakai Docker. Web sudah termasuk, lewati halaman ini |
+| [Server yang sama](/id/docs/install#buka-dari-jaringan-rumah) | Tanpa Docker, dibuka dari jaringan rumah. Web sudah termasuk |
+| [Vercel](#vercel) | Mau alamat sendiri untuk web, paling gampang |
+| [Cloudflare](#cloudflare) | Domain dan tunnel sudah di Cloudflare |
+| [Laptop sendiri](#coba-dari-laptop) | Cuma mau coba dulu |
+
+## Sebelum mulai
+
+API harus sudah bisa [dibuka dari luar](/id/docs/cloudflare), misalnya di `https://api-storage.contoh.com`.
+
+Web harus memakai **domain yang sama** dengan API, misalnya `https://storage.contoh.com`. Alamat gratis seperti `lumbung.vercel.app` atau `lumbung.workers.dev` bisa terbuka, tapi login nggak akan jalan. Browser menolak cookie login dari domain lain.
+
+## Vercel
+
+1. Fork [lumbung-web](https://github.com/lumbungfs/lumbung-web) di GitHub, lalu impor hasilnya di [vercel.com/new](https://vercel.com/new).
+2. Di **Environment Variables**, isi `VITE_API_URL` dengan alamat API, misalnya `https://api-storage.contoh.com`, lalu **Deploy**.
+3. Di **Settings → Domains**, tambahkan `storage.contoh.com`. Vercel menampilkan satu catatan DNS untuk dipasang di Cloudflare. Pilih **DNS only** untuk catatan itu.
+4. [Izinkan webnya login](#izinkan-web-login).
+
+## Cloudflare
+
+1. Fork [lumbung-web](https://github.com/lumbungfs/lumbung-web) di GitHub.
+2. Di dashboard Cloudflare, buka **Workers & Pages → Create → Import a repository**, lalu pilih hasil fork tadi. Biarkan namanya `lumbung-web`.
+3. Isi pengaturannya:
+
+| Kolom | Isi |
+|---|---|
+| Build command | `bun run build` |
+| Deploy command | `npx wrangler deploy` |
+| Build variable | `VITE_API_URL` = `https://api-storage.contoh.com` |
+
+4. Setelah jadi, buka tab **Domains → Add Domain** dan tambahkan `storage.contoh.com`.
+5. [Izinkan webnya login](#izinkan-web-login).
+
+## Izinkan web login
+
+API cuma menerima login dari satu alamat web. Isi di `/etc/storage-api.env` di server, persis seperti di browser dan tanpa `/` di belakang:
+
+```ini
+WEB_ORIGIN=https://storage.contoh.com
+```
+
+```bash
+sudo systemctl restart storage-api
+```
+
+Kalau API-nya pakai Docker, isi di `.env` lalu jalankan `docker compose up -d`.
+
+## Coba dari laptop
+
+Butuh [Bun](https://bun.sh). Nggak perlu mengubah `WEB_ORIGIN`.
+
+```bash
+git clone https://github.com/lumbungfs/lumbung-web
+cd lumbung-web
+echo "API_URL=https://api-storage.contoh.com" > .env.local
+bun install
+bun run dev
+```
+
+Web terbuka di `http://localhost:5173`. Yang tampil adalah file asli di server, jadi hati-hati saat menghapus.
+
+## Hosting lain
+
+`bun run build` menghasilkan file statis di folder `build`. Hosting apa pun bisa, asal `VITE_API_URL` diisi saat build dan alamat yang nggak ada diarahkan ke `index.html`.
+
+## Update
+
+Klik **Sync fork** di repo GitHub kamu. Vercel dan Cloudflare langsung build ulang sendiri.
