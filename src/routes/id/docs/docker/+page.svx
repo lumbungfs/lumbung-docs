@@ -1,0 +1,98 @@
+---
+title: Pasang pakai Docker
+search: Cara bikin cloud storage sendiri pakai Docker
+description: Bikin penyimpanan file sendiri dengan Docker Compose. API dan web langsung jalan dari image yang sudah jadi.
+order: 3
+---
+
+Belum punya Docker? Ikuti [panduan resminya](https://docs.docker.com/engine/install/) untuk distro kamu. Pastikan `docker compose version` jalan.
+
+## 1. Ambil dua file
+
+Jalankan di server. Nggak perlu clone atau build.
+
+```bash
+mkdir -p ~/lumbung ~/storage && cd ~/lumbung
+curl -fLO https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/compose.yaml
+curl -fL https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/.env.example -o .env
+chmod 600 .env
+```
+
+`~/storage` adalah folder untuk file kamu. Boleh diganti folder lain, termasuk [disk eksternal](/id/docs/disk).
+
+## 2. Isi .env
+
+```bash
+id -u && id -g
+nano .env
+```
+
+| Nama | Isi |
+|---|---|
+| `PASSWORD` | Password untuk login |
+| `JWT_SECRET` | Hasil dari `openssl rand -hex 32` |
+| `STORAGE_DIR` | Folder file kamu, misalnya `/home/user/storage` |
+| `PUID` dan `PGID` | Dua angka dari perintah `id` tadi |
+
+Yang lain biarkan saja. Kalau password mengandung `$` atau `#`, apit dengan kutip satu:
+
+```ini
+PASSWORD='rahasia$yang#panjang'
+```
+
+## 3. Jalankan
+
+```bash
+docker compose up -d
+curl localhost:8080/ping
+```
+
+Kalau jawabannya berisi `pong`, Lumbung sudah jalan dan ikut nyala tiap server hidup.
+
+Web dan API ada di satu alamat, `http://localhost:8080`, dan sengaja cuma bisa dibuka dari server itu sendiri. Untuk membukanya dari HP atau laptop, lanjut ke [Buka dari luar rumah](/id/docs/cloudflare).
+
+Mau coba dari laptop dulu sebelum pasang tunnel? Jalankan ini di laptop, lalu buka `http://localhost:8080`:
+
+```bash
+ssh -L 8080:localhost:8080 user@server
+```
+
+## Menambah disk
+
+Disk eksternal harus [di-mount di server](/id/docs/disk) dulu. Setelah itu buat file `compose.override.yaml` di folder yang sama:
+
+```yaml
+services:
+  storage-api:
+    environment:
+      STORAGE_MOUNTS: hdd:/data/hdd,ssd:/data/ssd
+    volumes:
+      - type: bind
+        source: /mnt/ssd/lumbung
+        target: /data/ssd
+        bind:
+          create_host_path: false
+```
+
+`source` adalah folder asli di server. `target` adalah nama folder itu di dalam container, dan harus sama dengan yang ada di `STORAGE_MOUNTS`. Terapkan dengan `docker compose up -d`.
+
+`create_host_path: false` membuat container menolak jalan kalau foldernya nggak ada. Tanpa itu, Docker membuat folder kosong dan file kamu tersimpan di disk sistem.
+
+## Perintah sehari-hari
+
+| Perintah | Fungsi |
+|---|---|
+| `docker compose logs -f` | Lihat log |
+| `docker compose up -d` | Terapkan perubahan `.env` atau `compose.override.yaml` |
+| `docker compose restart` | Restart |
+| `docker compose down` | Matikan. File kamu nggak ikut terhapus |
+
+## Update ke versi baru
+
+```bash
+cd ~/lumbung
+docker compose pull
+docker compose up -d
+```
+
+Image terbaru selalu dites dulu sebelum terbit. Kalau mau mengunci versi tertentu, ganti `latest` di `compose.yaml` dengan nomor versi dari [halaman rilis](https://github.com/lumbungfs/lumbung-api/releases).
