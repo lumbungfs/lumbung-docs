@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lumbungfs.rynds.my.id/sitemap.xml
