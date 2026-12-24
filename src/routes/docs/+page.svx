@@ -14,6 +14,8 @@ Lumbung has two parts that run separately.
 
 Your files stay ordinary files in ordinary folders. There is no special format, so if you ever stop using Lumbung, everything is still where you left it.
 
+Coming from another program? See [how Lumbung compares](/docs/compare) with File Browser and Nextcloud.
+
 ## What is stored besides your files
 
 The API keeps a small database (SQLite) with file names, sizes and dates, so that search is fast. It also keeps small images for video previews. Both are only a cache: delete them and they are made again.

@@ -14,6 +14,8 @@ Lumbung terdiri dari dua bagian yang jalan terpisah.
 
 File kamu tetap file biasa di folder biasa. Nggak ada format khusus, jadi kalau suatu hari Lumbung nggak dipakai lagi, semua file masih ada di tempatnya.
 
+Pindah dari program lain? Lihat [perbandingan Lumbung](/id/docs/compare) dengan File Browser dan Nextcloud.
+
 ## Yang disimpan di luar file kamu
 
 API punya database kecil (SQLite) berisi nama, ukuran, dan tanggal file, supaya pencarian cepat. Ada juga gambar kecil untuk preview video. Dua-duanya cuma cache: kalau dihapus, dibuat lagi otomatis.

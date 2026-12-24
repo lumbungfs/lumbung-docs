@@ -1,0 +1,52 @@
+---
+title: Compare with others
+search: A File Browser and Nextcloud alternative
+description: Looking for a File Browser or Nextcloud alternative? See what Lumbung does, what it leaves out, and how to move your files.
+order: 12
+---
+
+Lumbung only does files, for one person or one household. If that is all you need, it is a small and light choice. If you need more, one of the others may suit you better.
+
+| | Lumbung | File Browser | Nextcloud |
+|---|---|---|---|
+| Made for | Your own files | Your own files | Files, calendar, contacts, chat and more |
+| Runs as | One program | One program | PHP, a web server and a database |
+| Files on disk | Ordinary files in ordinary folders | Ordinary files in ordinary folders | In its own data folder |
+| Accounts | One password | Several users | Several users and groups |
+| Share a link | No | Yes | Yes |
+| Trash | No | No | Yes |
+| Sync a folder with your computer | No | No | Yes |
+| Android app | Yes | No | Yes |
+| Still updated | Yes | No, archived in September 2026 | Yes |
+| License | MIT | Apache 2.0 | AGPL 3.0 |
+
+## If you use File Browser
+
+[File Browser](https://github.com/filebrowser/filebrowser) was archived on 1 September 2026. It keeps working, but there are no more security fixes, and its own page advises against opening it directly to the internet.
+
+Lumbung reads ordinary folders too, so there is nothing to convert or copy:
+
+1. Install Lumbung [without Docker](/docs/install) or [with Docker](/docs/docker). Both can run side by side while you try it.
+2. Point Lumbung to the folder File Browser uses now. Without Docker, that is `STORAGE_MOUNTS` in `/etc/storage-api.env`:
+
+```ini
+STORAGE_MOUNTS=files:/srv/files
+```
+
+3. Without Docker, set `User` and `ReadWritePaths` in the service file to match that folder, see [Install without Docker](/docs/install). With Docker, set `STORAGE_DIR`, `PUID` and `PGID`, see [Configuration](/docs/configuration).
+4. When everything shows up, turn File Browser off.
+
+Users, permissions and share links do not come along, because Lumbung has one password and no share links.
+
+## If you are thinking about Nextcloud
+
+Choose Nextcloud if several people need their own account, if you want folders to sync with your computer, or if you also want a calendar and contacts. Lumbung has none of those.
+
+Choose Lumbung if you only want to open, search and upload files. There is no PHP or database server to look after, and the API is a single 11 MB program. For comparison, Nextcloud [recommends](https://docs.nextcloud.com/server/stable/admin_manual/installation/system_requirements.html) at least 512 MB of memory for each process.
+
+## When Lumbung is not the right choice
+
+- Several people need separate files that the others cannot see.
+- You want to send someone a link to a file.
+- You need deleted files back. Lumbung deletes them [immediately](/docs/usage#deleting).
+- You want a backup. Lumbung stores files, and you still need [a copy somewhere else](/docs/security#what-is-up-to-you).

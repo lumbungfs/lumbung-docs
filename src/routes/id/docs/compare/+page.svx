@@ -1,0 +1,52 @@
+---
+title: Bandingkan dengan yang lain
+search: Alternatif File Browser dan Nextcloud
+description: Lagi cari alternatif File Browser atau Nextcloud? Lihat apa yang Lumbung bisa, apa yang nggak ada, dan cara pindahnya.
+order: 12
+---
+
+Lumbung cuma mengurus file, untuk satu orang atau satu rumah. Kalau butuhnya memang itu, Lumbung kecil dan ringan. Kalau butuh lebih, mungkin yang lain lebih cocok.
+
+| | Lumbung | File Browser | Nextcloud |
+|---|---|---|---|
+| Dibuat untuk | File kamu sendiri | File kamu sendiri | File, kalender, kontak, chat, dan lainnya |
+| Jalan sebagai | Satu program | Satu program | PHP, web server, dan database |
+| File di disk | File biasa di folder biasa | File biasa di folder biasa | Di folder datanya sendiri |
+| Akun | Satu password | Beberapa pengguna | Beberapa pengguna dan grup |
+| Bagikan lewat link | Nggak ada | Ada | Ada |
+| Tempat sampah | Nggak ada | Nggak ada | Ada |
+| Sinkron folder dengan komputer | Nggak ada | Nggak ada | Ada |
+| Aplikasi Android | Ada | Nggak ada | Ada |
+| Masih di-update | Ya | Nggak, diarsipkan September 2026 | Ya |
+| Lisensi | MIT | Apache 2.0 | AGPL 3.0 |
+
+## Kalau kamu pakai File Browser
+
+[File Browser](https://github.com/filebrowser/filebrowser) diarsipkan pada 1 September 2026. Programnya masih jalan, tapi nggak ada lagi perbaikan keamanan, dan halamannya sendiri menyarankan supaya nggak dibuka langsung ke internet.
+
+Lumbung juga membaca folder biasa, jadi nggak ada yang perlu dikonversi atau disalin:
+
+1. Pasang Lumbung [tanpa Docker](/id/docs/install) atau [pakai Docker](/id/docs/docker). Dua-duanya boleh jalan bareng selama kamu mencoba.
+2. Arahkan Lumbung ke folder yang sekarang dipakai File Browser. Tanpa Docker, itu `STORAGE_MOUNTS` di `/etc/storage-api.env`:
+
+```ini
+STORAGE_MOUNTS=files:/srv/files
+```
+
+3. Tanpa Docker, sesuaikan `User` dan `ReadWritePaths` di file service dengan folder itu, lihat [Pasang tanpa Docker](/id/docs/install). Pakai Docker, isi `STORAGE_DIR`, `PUID`, dan `PGID`, lihat [Pengaturan](/id/docs/configuration).
+4. Kalau semua file sudah muncul, matikan File Browser.
+
+Pengguna, izin, dan link berbagi nggak ikut pindah, karena Lumbung cuma punya satu password dan nggak punya link berbagi.
+
+## Kalau kamu lagi menimbang Nextcloud
+
+Pilih Nextcloud kalau beberapa orang butuh akun masing-masing, kalau kamu mau folder sinkron dengan komputer, atau kalau kamu juga mau kalender dan kontak. Semua itu nggak ada di Lumbung.
+
+Pilih Lumbung kalau kamu cuma mau membuka, mencari, dan upload file. Nggak ada PHP atau server database yang harus diurus, dan API-nya satu program 11 MB. Sebagai pembanding, Nextcloud [menyarankan](https://docs.nextcloud.com/server/stable/admin_manual/installation/system_requirements.html) memori minimal 512 MB untuk tiap proses.
+
+## Kapan Lumbung nggak cocok
+
+- Beberapa orang butuh file terpisah yang nggak bisa dilihat yang lain.
+- Kamu mau mengirim link file ke orang lain.
+- Kamu butuh file yang terhapus bisa kembali. Di Lumbung, file [langsung hilang](/id/docs/usage#menghapus).
+- Kamu butuh backup. Lumbung menyimpan file, jadi kamu tetap perlu [cadangan di tempat lain](/id/docs/security#bagian-kamu).
