@@ -1,14 +1,15 @@
 ---
-title: Pasang pakai Docker
-description: API dan web langsung jalan dari image yang sudah jadi.
+title: Install with Docker
+search: Self-hosted file storage with Docker Compose
+description: Run your own file storage with Docker Compose. The API and the web start right away from a ready-made image.
 order: 3
 ---
 
-Belum punya Docker? Ikuti [panduan resminya](https://docs.docker.com/engine/install/) untuk distro kamu. Pastikan `docker compose version` jalan.
+No Docker yet? Follow the [official guide](https://docs.docker.com/engine/install/) for your distro. Make sure `docker compose version` works.
 
-## 1. Ambil dua file
+## 1. Get two files
 
-Jalankan di server. Nggak perlu clone atau build.
+Run this on the server. There is nothing to clone or build.
 
 ```bash
 mkdir -p ~/lumbung ~/storage && cd ~/lumbung
@@ -17,48 +18,48 @@ curl -fL https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/.env.examp
 chmod 600 .env
 ```
 
-`~/storage` adalah folder untuk file kamu. Boleh diganti folder lain, termasuk [disk eksternal](/docs/disk).
+`~/storage` is the folder for your files. You can use another folder instead, including one on an [external disk](/docs/disk).
 
-## 2. Isi .env
+## 2. Fill in .env
 
 ```bash
 id -u && id -g
 nano .env
 ```
 
-| Nama | Isi |
+| Name | Value |
 |---|---|
-| `PASSWORD` | Password untuk login |
-| `JWT_SECRET` | Hasil dari `openssl rand -hex 32` |
-| `STORAGE_DIR` | Folder file kamu, misalnya `/home/user/storage` |
-| `PUID` dan `PGID` | Dua angka dari perintah `id` tadi |
+| `PASSWORD` | The password you log in with |
+| `JWT_SECRET` | The output of `openssl rand -hex 32` |
+| `STORAGE_DIR` | The folder with your files, for example `/home/user/storage` |
+| `PUID` and `PGID` | The two numbers from the `id` commands above |
 
-Yang lain biarkan saja. Kalau password mengandung `$` atau `#`, apit dengan kutip satu:
+Leave the rest alone. If your password contains `$` or `#`, put it in single quotes:
 
 ```ini
 PASSWORD='rahasia$yang#panjang'
 ```
 
-## 3. Jalankan
+## 3. Start it
 
 ```bash
 docker compose up -d
 curl localhost:8080/ping
 ```
 
-Kalau jawabannya berisi `pong`, Lumbung sudah jalan dan ikut nyala tiap server hidup.
+If the answer contains `pong`, Lumbung is running, and it will start along with the server.
 
-Web dan API ada di satu alamat, `http://localhost:8080`, dan sengaja cuma bisa dibuka dari server itu sendiri. Untuk membukanya dari HP atau laptop, lanjut ke [Buka dari luar rumah](/docs/cloudflare).
+The web and the API share one address, `http://localhost:8080`, which on purpose only opens on the server itself. To open it from a phone or laptop, continue with [Open it away from home](/docs/cloudflare).
 
-Mau coba dari laptop dulu sebelum pasang tunnel? Jalankan ini di laptop, lalu buka `http://localhost:8080`:
+Want to try it from your laptop before setting up a tunnel? Run this on the laptop, then open `http://localhost:8080`:
 
 ```bash
 ssh -L 8080:localhost:8080 user@server
 ```
 
-## Menambah disk
+## Add a disk
 
-Disk eksternal harus [di-mount di server](/docs/disk) dulu. Setelah itu buat file `compose.override.yaml` di folder yang sama:
+An external disk has to be [mounted on the server](/docs/disk) first. Then create a file named `compose.override.yaml` in the same folder:
 
 ```yaml
 services:
@@ -73,20 +74,20 @@ services:
           create_host_path: false
 ```
 
-`source` adalah folder asli di server. `target` adalah nama folder itu di dalam container, dan harus sama dengan yang ada di `STORAGE_MOUNTS`. Terapkan dengan `docker compose up -d`.
+`source` is the real folder on the server. `target` is what that folder is called inside the container, and it has to match the one in `STORAGE_MOUNTS`. Apply it with `docker compose up -d`.
 
-`create_host_path: false` membuat container menolak jalan kalau foldernya nggak ada. Tanpa itu, Docker membuat folder kosong dan file kamu tersimpan di disk sistem.
+With `create_host_path: false`, the container refuses to start when the folder does not exist. Without it, Docker would create an empty folder and your files would end up on the system disk.
 
-## Perintah sehari-hari
+## Everyday commands
 
-| Perintah | Fungsi |
+| Command | What it does |
 |---|---|
-| `docker compose logs -f` | Lihat log |
-| `docker compose up -d` | Terapkan perubahan `.env` atau `compose.override.yaml` |
-| `docker compose restart` | Restart |
-| `docker compose down` | Matikan. File kamu nggak ikut terhapus |
+| `docker compose logs -f` | Shows the log |
+| `docker compose up -d` | Applies changes in `.env` or `compose.override.yaml` |
+| `docker compose restart` | Restarts Lumbung |
+| `docker compose down` | Stops Lumbung. Your files are not deleted |
 
-## Update ke versi baru
+## Update to a new version
 
 ```bash
 cd ~/lumbung
@@ -94,4 +95,4 @@ docker compose pull
 docker compose up -d
 ```
 
-Image terbaru selalu dites dulu sebelum terbit. Kalau mau mengunci versi tertentu, ganti `latest` di `compose.yaml` dengan nomor versi dari [halaman rilis](https://github.com/lumbungfs/lumbung-api/releases).
+Every image is tested before it is published. To stay on a specific version, replace `latest` in `compose.yaml` with a version number from the [releases page](https://github.com/lumbungfs/lumbung-api/releases).
