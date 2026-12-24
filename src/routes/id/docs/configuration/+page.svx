@@ -1,0 +1,41 @@
+---
+title: Pengaturan
+search: Pengaturan dan environment variable
+description: 'Penjelasan semua pengaturan Lumbung: password, folder penyimpanan, dan alamat web, dengan atau tanpa Docker.'
+order: 5
+---
+
+Tanpa Docker, semuanya ada di `/etc/storage-api.env`. Setelah mengubahnya, jalankan `sudo systemctl restart storage-api`.
+
+```ini
+APP_HOST=localhost
+APP_PORT=3003
+WEB_ORIGIN=https://storage.contoh.com
+PASSWORD=
+JWT_SECRET=
+STORAGE_MOUNTS=hdd:/home/user/storage
+SCAN_INTERVAL=6h
+```
+
+| Nama | Isinya |
+|---|---|
+| `PASSWORD` | Password untuk login. Wajib. Pakai yang panjang, minimal 12 karakter. |
+| `JWT_SECRET` | Kunci acak untuk sesi login. Wajib. Buat dengan `openssl rand -hex 32`. |
+| `STORAGE_MOUNTS` | Daftar penyimpanan, formatnya `nama:/folder`. Wajib. |
+| `APP_HOST` | `localhost` artinya cuma bisa dibuka lewat tunnel. Kalau kosong, Lumbung juga bisa [dibuka dari jaringan rumah](/id/docs/install#buka-dari-jaringan-rumah), tanpa HTTPS. |
+| `APP_PORT` | Port API. Bawaannya `3003`. |
+| `WEB_ORIGIN` | Alamat web yang boleh login. Harus satu domain dengan API, misalnya `storage.contoh.com` dan `api-storage.contoh.com`. Lihat [Pasang web](/id/docs/web). |
+| `SCAN_INTERVAL` | Jarak antar pengecekan file yang masuk bukan lewat Lumbung. Minimal `1m`, bawaannya `6h`. |
+
+API menolak jalan kalau yang wajib masih kosong atau masih contoh.
+
+## Kalau pakai Docker
+
+- `PASSWORD`, `JWT_SECRET`, `SCAN_INTERVAL`, `STORAGE_DIR`, `PUID`, dan `PGID` diisi di file `.env`.
+- `WEB_ORIGIN` nggak perlu diubah, karena web dan API ada di satu alamat.
+- `APP_HOST`, `APP_PORT`, dan `STORAGE_MOUNTS` diatur di `compose.yaml`. Biarkan `APP_HOST` kosong di sana, karena yang membatasi akses adalah bagian `ports`.
+- Terapkan perubahan dengan `docker compose up -d`.
+
+## Menambah disk
+
+Pisahkan dengan koma di `STORAGE_MOUNTS`. Langkah lengkapnya, dari mount sampai muncul di Lumbung, ada di [Mount disk eksternal](/id/docs/disk).
