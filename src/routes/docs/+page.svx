@@ -1,48 +1,49 @@
 ---
-title: Kenalan dulu
-description: Lumbung itu tempat nyimpan file di server kamu sendiri, dibuka lewat browser.
+title: Introduction
+search: 'Self-hosted file storage for Linux: introduction'
+description: 'Lumbung is self-hosted file storage: your files stay on your own Linux server and open in the browser or the Android app.'
 order: 1
 ---
 
-Lumbung terdiri dari dua bagian yang jalan terpisah.
+Lumbung has two parts that run separately.
 
-| Bagian | Tugasnya |
+| Part | What it does |
 |---|---|
-| **API** | Satu file program di server. Dia yang baca dan tulis file di disk, dan yang ngecek password. |
-| **Web** | Tampilan di browser. Semua datanya diambil dari API. |
+| **API** | A single program on the server. It reads and writes the files on disk, and checks the password. |
+| **Web** | What you see in the browser. All of its data comes from the API. |
 
-File kamu tetap file biasa di folder biasa. Nggak ada format khusus, jadi kalau suatu hari Lumbung nggak dipakai lagi, semua file masih ada di tempatnya.
+Your files stay ordinary files in ordinary folders. There is no special format, so if you ever stop using Lumbung, everything is still where you left it.
 
-## Yang disimpan di luar file kamu
+## What is stored besides your files
 
-API punya database kecil (SQLite) berisi nama, ukuran, dan tanggal file, supaya pencarian cepat. Ada juga gambar kecil untuk preview video. Dua-duanya cuma cache: kalau dihapus, dibuat lagi otomatis.
+The API keeps a small database (SQLite) with file names, sizes and dates, so that search is fast. It also keeps small images for video previews. Both are only a cache: delete them and they are made again.
 
-## Yang kamu butuhkan
+## What you need
 
-- Server Linux 64-bit, Intel/AMD atau ARM.
-- Domain di Cloudflare kalau mau dibuka dari luar rumah.
+- A 64-bit Linux server, Intel/AMD or ARM.
+- A domain on Cloudflare, if you want to open Lumbung away from home.
 
-## Pilih cara pasang
+## Choose how to install
 
-Dua-duanya menjalankan program yang sama. Pilih salah satu saja.
+Both run the same program. Pick one.
 
-| | [Tanpa Docker](/docs/pasang) | [Pakai Docker](/docs/docker) |
+| | [Without Docker](/docs/install) | [With Docker](/docs/docker) |
 |---|---|---|
-| Cocok kalau | Mau seringan mungkin | Mau paling cepat jadi |
-| Yang dibutuhkan | systemd | Docker dan Compose |
-| Web | Sudah termasuk. Bisa juga [ditaruh di Vercel atau Cloudflare](/docs/web) | Sudah termasuk |
-| Preview video | Pasang `ffmpeg` sendiri | Sudah termasuk |
+| Good if you want | The lightest setup | The quickest setup |
+| Needs | systemd | Docker and Compose |
+| Web | Included. You can also [host it on Vercel or Cloudflare](/docs/web) | Included |
+| Video previews | Install `ffmpeg` yourself | Included |
 
-Mau simpan file di SSD atau HDD eksternal? [Mount disknya](/docs/disk) dulu, baru pasang Lumbung.
+Want to keep your files on an external SSD or hard drive? [Mount the disk](/docs/disk) first, then install Lumbung.
 
-## Di mana API bisa dipasang
+## Where the API can run
 
-File disimpan di disk tempat API jalan, jadi yang dibutuhkan adalah mesin dengan disk tetap.
+Files are stored on the disk of the machine that runs the API, so you need a machine whose disk is permanent.
 
-| Tempat | Bisa? |
+| Place | Does it work? |
 |---|---|
-| PC, laptop bekas, atau mini PC di rumah | Paling cocok. Pakai Docker atau tanpa Docker |
-| VPS | Bisa, caranya sama. Perhatikan harga disknya |
-| Coolify, Dokploy, Portainer, atau NAS yang mendukung Docker | Seharusnya bisa dengan `compose.yaml`, tapi belum kami coba |
-| Railway, Render, Fly.io | Cuma kalau ditambah volume. Tanpa itu, file hilang tiap deploy |
-| Vercel, Netlify, Cloudflare Workers | Nggak bisa, karena nggak punya disk. Cocok untuk webnya saja |
+| A PC, old laptop or mini PC at home | The best fit, with or without Docker |
+| VPS | Yes, the steps are the same. Watch the price of disk space |
+| Coolify, Dokploy, Portainer, or a NAS that supports Docker | It should work with `compose.yaml`, but we have not tried it yet |
+| Railway, Render, Fly.io | Only with a volume added. Without one, your files are lost on every deploy |
+| Vercel, Netlify, Cloudflare Workers | No, they have no disk. They are fine for the web part |
