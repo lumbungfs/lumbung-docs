@@ -1,0 +1,41 @@
+---
+title: Configuration
+search: Configuration and environment variables
+description: 'Every Lumbung setting explained: the password, the storage folders and the web address, with or without Docker.'
+order: 5
+---
+
+Without Docker, everything is in `/etc/storage-api.env`. After changing it, run `sudo systemctl restart storage-api`.
+
+```ini
+APP_HOST=localhost
+APP_PORT=3003
+WEB_ORIGIN=https://storage.contoh.com
+PASSWORD=
+JWT_SECRET=
+STORAGE_MOUNTS=hdd:/home/user/storage
+SCAN_INTERVAL=6h
+```
+
+| Name | Value |
+|---|---|
+| `PASSWORD` | The password you log in with. Required. Use a long one, at least 12 characters. |
+| `JWT_SECRET` | A random key for login sessions. Required. Make one with `openssl rand -hex 32`. |
+| `STORAGE_MOUNTS` | The list of storages, each written as `nama:/folder`, a name and its folder. Required. |
+| `APP_HOST` | `localhost` means it can only be opened through the tunnel. When empty, you can also [open Lumbung from your home network](/docs/install#open-it-from-your-home-network), without HTTPS. |
+| `APP_PORT` | The port of the API. The default is `3003`. |
+| `WEB_ORIGIN` | The web address that may log in. It has to be on the same domain as the API, for example `storage.contoh.com` and `api-storage.contoh.com`. See [Install the web](/docs/web). |
+| `SCAN_INTERVAL` | How often to check for files that arrived outside Lumbung. At least `1m`, the default is `6h`. |
+
+The API refuses to start while a required value is empty or still the example.
+
+## With Docker
+
+- Set `PASSWORD`, `JWT_SECRET`, `SCAN_INTERVAL`, `STORAGE_DIR`, `PUID` and `PGID` in the `.env` file.
+- `WEB_ORIGIN` can stay as it is, because the web and the API share one address.
+- `APP_HOST`, `APP_PORT` and `STORAGE_MOUNTS` are set in `compose.yaml`. Leave `APP_HOST` empty there, because access is limited by the `ports` section.
+- Apply changes with `docker compose up -d`.
+
+## Add a disk
+
+Separate the disks with commas in `STORAGE_MOUNTS`. All the steps, from mounting the disk to seeing it in Lumbung, are in [Mount an external disk](/docs/disk).
