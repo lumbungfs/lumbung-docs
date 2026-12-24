@@ -1,0 +1,100 @@
+---
+title: Install without Docker
+search: Install a self-hosted file server on Linux
+description: 'Set up your own file server on Linux without Docker: download one program and run it with systemd.'
+order: 2
+---
+
+Prefer containers? See [Install with Docker](/docs/docker).
+
+## 1. Download
+
+Run this on the server. If `uname -m` answers `aarch64`, replace `amd64` with `arm64`.
+
+```bash
+cd /tmp
+curl -fLO https://github.com/lumbungfs/lumbung-api/releases/latest/download/lumbung-api-linux-amd64.tar.gz
+tar -xzf lumbung-api-linux-amd64.tar.gz
+```
+
+## 2. Install it on the server
+
+```bash
+mkdir -p ~/storage
+sudo install -m 755 /tmp/storage-api /usr/local/bin/storage-api
+sudo install -m 644 /tmp/storage-api.service /etc/systemd/system/
+sudo install -m 600 /tmp/.env.example /etc/storage-api.env
+```
+
+Two files need your changes before the first start:
+
+1. `/etc/storage-api.env`: fill in the password, the secret key and the storage folder. They are explained in [Configuration](/docs/configuration).
+2. `/etc/systemd/system/storage-api.service`: set `User` to your own user, and `ReadWritePaths` to the same storage folder. For an external SSD or hard drive, see [Mount an external disk](/docs/disk).
+
+## 3. Start it
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now storage-api
+curl localhost:3003/ping
+```
+
+If the answer contains `pong`, the API is running, and it will start by itself whenever the server boots.
+
+## Video previews
+
+```bash
+sudo apt install ffmpeg
+```
+
+Everything works without `ffmpeg` too, but videos show up as an icon.
+
+## Update to a new version
+
+Download again as in step 1, then:
+
+```bash
+sudo install -m 755 /tmp/storage-api /usr/local/bin/storage-api
+sudo systemctl restart storage-api
+```
+
+Your files, settings and search index stay as they are.
+
+## Next steps
+
+The web part is already inside that program, so all that is left is to choose where you want to open it from. You can do both:
+
+- [From your home network](#open-it-from-your-home-network), which keeps working when the internet is down.
+- [Away from home](/docs/cloudflare), through Cloudflare Tunnel.
+
+## Open it from your home network
+
+Leave `APP_HOST` empty in `/etc/storage-api.env`:
+
+```ini
+APP_HOST=
+```
+
+```bash
+sudo systemctl restart storage-api
+hostname -I
+```
+
+The last command prints the IP address of the server. On a phone or laptop on the same WiFi, open `http://IP-SERVER:3003` with that address in place of `IP-SERVER`, for example `http://192.168.1.10:3003`. Reserve the address in your router settings so it does not change.
+
+This connection has no HTTPS. Other people on the same WiFi could intercept your password, so only use it on a network you trust.
+
+## Build it yourself
+
+To build from source instead, use [Go](https://go.dev/dl/), [Bun](https://bun.sh) and [Node.js](https://nodejs.org) on your laptop:
+
+```bash
+git clone https://github.com/lumbungfs/lumbung-api
+cd lumbung-api
+git clone https://github.com/lumbungfs/lumbung-web ../lumbung-web
+bash deploy/web.sh ../lumbung-web
+CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o storage-api ./cmd/api
+scp storage-api deploy/storage-api.service .env.example user@server:/tmp/
+```
+
+On Windows, run these commands in Git Bash.
