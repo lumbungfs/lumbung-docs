@@ -1,10 +1,11 @@
 ---
 title: API
-description: Untuk bikin aplikasi atau skrip sendiri di atas Lumbung.
+search: File storage REST API with curl examples
+description: 'Build your own app or script on top of Lumbung: a REST API to list, search, upload and download files, with curl examples.'
 order: 9
 ---
 
-Semua jawaban berbentuk JSON, kecuali isi file. Contoh di sini memakai `$API` untuk alamat API dan `$TOKEN` untuk token login.
+Every answer is JSON, except the contents of files. The examples here use `$API` for the address of the API and `$TOKEN` for the login token.
 
 ## Login
 
@@ -13,39 +14,39 @@ curl -X POST $API/api/login -H "Content-Type: application/json" \
   -d '{"password":"password-kamu"}'
 ```
 
-Jawabannya berisi `token` yang berlaku 7 hari. Kirim di setiap permintaan:
+The answer contains a `token` that is valid for 7 days. Send it with every request:
 
 ```bash
 curl "$API/api/files?storage=hdd&path=/" -H "Authorization: Bearer $TOKEN"
 ```
 
-Browser nggak perlu token. Login juga memasang cookie untuk web di `WEB_ORIGIN`, dan `POST /api/logout` menghapusnya.
+Browsers do not need the token. Logging in also sets a cookie for the web at `WEB_ORIGIN`, and `POST /api/logout` removes it.
 
-## Alamat file
+## File addresses
 
-Setiap file ditunjuk dengan dua hal: `storage`, yaitu nama di `STORAGE_MOUNTS`, dan `path`, yaitu letaknya di dalam penyimpanan itu, misalnya `/foto/bali.jpg`.
+Two things point to a file: `storage`, the name in `STORAGE_MOUNTS`, and `path`, its location inside that storage, for example `/foto/bali.jpg`.
 
-## Melihat dan mencari
+## Listing and searching
 
-| Alamat | Fungsi |
+| Address | What it does |
 |---|---|
-| `GET /api/` | Daftar penyimpanan, ukuran, dan sisa ruangnya |
-| `GET /api/files` | Isi satu folder. Butuh `storage`, dan `path` kalau bukan folder utama |
-| `GET /api/search` | Cari di indeks. `storage` boleh kosong untuk mencari di semuanya |
-| `GET /api/recent` | File terbaru. Butuh `storage` |
-| `POST /api/stats` | Jumlah file per kelompok ekstensi. Butuh `storage` |
-| `GET /api/reindex` | Cek ulang semua disk di belakang layar |
+| `GET /api/` | Lists the storages with their size and free space |
+| `GET /api/files` | Lists one folder. Needs `storage`, and `path` unless it is the top folder |
+| `GET /api/search` | Searches the index. Leave out `storage` to search all of them |
+| `GET /api/recent` | The newest files. Needs `storage` |
+| `POST /api/stats` | The number of files per group of extensions. Needs `storage` |
+| `GET /api/reindex` | Checks all disks again in the background |
 
-`/api/files` dan `/api/search` menerima pilihan yang sama:
+`/api/files` and `/api/search` take the same options:
 
-| Parameter | Isi |
+| Parameter | Value |
 |---|---|
-| `limit`, `offset` | Jumlah per halaman dan mulai dari urutan ke berapa |
-| `sort` | `newest`, `oldest`, `name-asc`, `name-desc`, atau `size`. Folder selalu di atas |
-| `ext` | Hanya ekstensi ini, misalnya `jpg,png` |
-| `type=folder` | Hanya folder |
+| `limit`, `offset` | How many per page, and where to start |
+| `sort` | `newest`, `oldest`, `name-asc`, `name-desc` or `size`. Folders always come first |
+| `ext` | Only these extensions, for example `jpg,png` |
+| `type=folder` | Only folders |
 
-Khusus `/api/search` ada `q` untuk nama dan `days` untuk file beberapa hari terakhir. Isi `limit`, karena tanpa itu yang dijawab cuma jumlahnya.
+`/api/search` also has `q` for the name and `days` for files from the last few days. Set `limit`, because without it you only get the count.
 
 ```bash
 curl "$API/api/search?q=liburan&limit=25&offset=0" -H "Authorization: Bearer $TOKEN"
@@ -69,29 +70,29 @@ curl "$API/api/search?q=liburan&limit=25&offset=0" -H "Authorization: Bearer $TO
 }
 ```
 
-`total` adalah jumlah semua hasil, termasuk folder. Ambil halaman berikutnya selama jumlah yang diterima masih di bawah `total`.
+`total` is the number of all results, folders included. Keep asking for the next page while you have received fewer than `total`.
 
-## Mengambil file
+## Getting files
 
-| Alamat | Fungsi |
+| Address | What it does |
 |---|---|
-| `GET /api/download` | Download file |
-| `GET /api/preview` | Buka di browser. Video bisa langsung diputar dan digeser |
-| `GET /api/preview?thumb=true` | Gambar kecil dari video. Butuh `ffmpeg` |
+| `GET /api/download` | Downloads a file |
+| `GET /api/preview` | Opens it in the browser. Videos can be played and skipped through right away |
+| `GET /api/preview?thumb=true` | A small image of a video. Needs `ffmpeg` |
 
-Ketiganya butuh `storage` dan `path`. Tambahkan `v` berisi waktu ubah file supaya browser menyimpannya dan nggak minta ulang.
+All three need `storage` and `path`. Add `v` with the time the file was last changed, so the browser keeps it and does not ask again.
 
-## Mengubah file
+## Changing files
 
-| Alamat | Isi |
+| Address | Needs |
 |---|---|
 | `POST /api/folder` | `storage`, `path` |
-| `PUT /api/rename` | `storage`, `old_path`, `new_path`. Dipakai juga untuk memindah |
+| `PUT /api/rename` | `storage`, `old_path`, `new_path`. Also used to move files |
 | `POST /api/copy` | `storage`, `old_path`, `new_path` |
 | `POST /api/duplicate` | `storage`, `path` |
-| `DELETE /api/delete` | `storage`, `path` di alamatnya |
+| `DELETE /api/delete` | `storage`, `path` in the address |
 
-Selain `delete`, isinya dikirim sebagai JSON:
+Except for `delete`, these are sent as JSON:
 
 ```bash
 curl -X PUT $API/api/rename -H "Authorization: Bearer $TOKEN" \
@@ -99,41 +100,41 @@ curl -X PUT $API/api/rename -H "Authorization: Bearer $TOKEN" \
   -d '{"storage":"hdd","old_path":"/lama.txt","new_path":"/arsip/baru.txt"}'
 ```
 
-Rename, copy, dan duplicate nggak pernah menimpa file yang sudah ada.
+Rename, copy and duplicate never overwrite an existing file.
 
 ## Upload
 
-Untuk file di bawah 100 MB. `path` adalah folder tujuan, dan file dengan nama yang sama akan diganti.
+For files under 100 MB. `path` is the destination folder, and a file with the same name is replaced.
 
 ```bash
 curl -X POST "$API/api/upload?storage=hdd&path=/foto" \
   -H "Authorization: Bearer $TOKEN" -F "file=@bali.jpg"
 ```
 
-## Upload per bagian
+## Upload in parts
 
-Untuk file besar. Potong file, lalu kirim berurutan ke `PUT /api/upload` dengan isi mentah.
+For large files. Split the file, then send the parts in order to `PUT /api/upload` as raw data.
 
-| Parameter | Isi |
+| Parameter | Value |
 |---|---|
-| `storage`, `path` | Tujuan lengkap dengan nama file |
-| `id` | 16 sampai 64 huruf atau angka acak, sama untuk semua bagian |
-| `offset` | Posisi awal bagian ini, dalam byte |
-| `size` | Ukuran seluruh file, dalam byte |
-| `overwrite=true` | Ganti file yang sudah ada. Tanpa ini jawabannya `409` |
+| `storage`, `path` | The full destination, including the file name |
+| `id` | 16 to 64 random letters or digits, the same for every part |
+| `offset` | Where this part starts, in bytes |
+| `size` | The size of the whole file, in bytes |
+| `overwrite=true` | Replace an existing file. Without this the answer is `409` |
 
-File baru muncul di tujuan setelah bagian terakhir sampai, dan saat itu jawabannya berisi `"done": true`. Kalau satu bagian gagal, kirim ulang bagian itu dengan `offset` yang sama.
+The file appears at its destination once the last part has arrived, and that answer contains `"done": true`. If a part fails, send it again with the same `offset`.
 
-## Kode error
+## Error codes
 
-Isi error selalu `{"error": "penjelasan"}`.
+An error always looks like `{"error": "penjelasan"}`, with the explanation as text.
 
-| Kode | Artinya |
+| Code | Meaning |
 |---|---|
-| `400` | Permintaan salah atau kurang lengkap |
-| `401` | Belum login atau sesi habis |
-| `403` | Datang dari situs lain, atau server nggak punya izin ke file itu |
-| `404` | File, folder, atau penyimpanan nggak ada |
-| `409` | Nama sudah dipakai |
-| `429` | Terlalu banyak salah password. Tunggu satu menit |
-| `507` | Disk penuh |
+| `400` | The request is wrong or incomplete |
+| `401` | Not logged in, or the session has expired |
+| `403` | It came from another site, or the server has no permission for that file |
+| `404` | The file, folder or storage does not exist |
+| `409` | The name is already taken |
+| `429` | Too many wrong passwords. Wait a minute |
+| `507` | The disk is full |
