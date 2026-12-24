@@ -1,43 +1,44 @@
 ---
-title: Buka dari luar rumah
-description: Pakai Cloudflare Tunnel, jadi nggak perlu buka port di router.
+title: Open it away from home
+search: Access your home server with Cloudflare Tunnel
+description: Open your files away from home with Cloudflare Tunnel, without opening a port on your router.
 order: 6
 ---
 
-## 1. Tambah rute di tunnel
+## 1. Add a route to the tunnel
 
-Di dashboard Cloudflare, buka tunnel yang sudah terpasang di server dan tambah satu rute:
+In the Cloudflare dashboard, open the tunnel that is already installed on your server and add one route:
 
-| Kolom | Isi |
+| Field | Value |
 |---|---|
-| Subdomain | `api-storage`, atau `storage` kalau pakai Docker |
-| Domain | domain kamu |
-| Service | `http://localhost:3003`, atau `http://localhost:8080` kalau pakai Docker |
+| Subdomain | `api-storage`, or `storage` with Docker |
+| Domain | your domain |
+| Service | `http://localhost:3003`, or `http://localhost:8080` with Docker |
 
-Dengan Docker, satu rute itu sudah mencakup web dan API.
+With Docker, this one route covers both the web and the API.
 
-Pakai subdomain satu tingkat seperti `api-storage.contoh.com`. Sertifikat gratis Cloudflare untuk tunnel nggak mencakup dua tingkat seperti `api.storage.contoh.com`.
+Use a subdomain with a single level, such as `api-storage.contoh.com`. Cloudflare's free certificate for tunnels does not cover two levels, such as `api.storage.contoh.com`.
 
-Cek dari luar:
+Check it from outside your home:
 
 ```bash
 curl https://api-storage.contoh.com/ping    # Docker: https://storage.contoh.com/ping
 ```
 
-## 2. Wajibkan HTTPS
+## 2. Require HTTPS
 
-Di dashboard Cloudflare, buka domain kamu, masuk ke **SSL/TLS → Edge Certificates**, lalu nyalakan **Always Use HTTPS**. Pengaturan ini berlaku untuk semua subdomain di domain itu.
+In the Cloudflare dashboard, open your domain, go to **SSL/TLS → Edge Certificates** and turn on **Always Use HTTPS**. This applies to every subdomain of that domain.
 
-API juga mengalihkan pengunjung `http://` ke `https://`, tapi lebih baik sudah berhenti di Cloudflare.
+The API also sends `http://` visitors to `https://`, but it is better to stop them at Cloudflare.
 
-## 3. Tutup jalur langsung
+## 3. Close the direct way in
 
-Pastikan `APP_HOST=localhost` di [Pengaturan](/docs/konfigurasi). Dengan begitu API cuma bisa dicapai lewat tunnel. Lewati kalau kamu mau [buka dari jaringan rumah](/docs/pasang#buka-dari-jaringan-rumah) juga. Kalau pakai Docker, `compose.yaml` bawaan sudah menutupnya.
+Make sure `APP_HOST=localhost` is set, see [Configuration](/docs/configuration). The API can then only be reached through the tunnel. Skip this if you also want to [open it from your home network](/docs/install#open-it-from-your-home-network). With Docker, the standard `compose.yaml` already takes care of it.
 
-## 4. Buka webnya
+## 4. Open the web
 
-Webnya sudah ada di alamat tadi. Kalau tanpa Docker dan mau web di alamat sendiri, [taruh di Vercel atau Cloudflare](/docs/web).
+The web is already at that address. If you do not use Docker and want the web at its own address, [host it on Vercel or Cloudflare](/docs/web).
 
-## Upload file besar
+## Uploading large files
 
-Cloudflare paket gratis menolak kiriman di atas 100 MB. Web Lumbung otomatis memotong file jadi bagian 20 MB, jadi file besar tetap bisa. Kalau kamu bikin aplikasi sendiri, lihat [upload per bagian](/docs/api#upload-per-bagian).
+The free Cloudflare plan refuses anything over 100 MB in one request. The Lumbung web splits files into 20 MB parts by itself, so large files still work. If you are building your own app, see [uploading in parts](/docs/api#upload-in-parts).
