@@ -1,0 +1,111 @@
+---
+title: Dari nol sampai online
+search: Cara bikin file server sendiri dari nol
+description: 'Dari komputer kosong sampai punya penyimpanan file yang bisa dibuka dari mana saja: pasang Linux, jalankan satu script, jawab beberapa pertanyaan.'
+order: 2
+---
+
+Yang kamu pasang sendiri cuma Linux. Sisanya dikerjakan satu script: update sistem, pasang Lumbung, lalu membukanya dari mana saja lewat Cloudflare Tunnel.
+
+## 1. Yang perlu disiapkan
+
+- Komputer yang bisa nyala terus: laptop bekas, mini PC, atau VPS. Harus 64-bit, Intel/AMD atau ARM.
+- Domain sendiri di akun [Cloudflare](https://dash.cloudflare.com) gratis. Di dashboard, pilih **Onboard a domain**, lalu di tempat kamu beli domain, ganti nameserver-nya dengan dua nameserver dari Cloudflare. Tunggu sampai statusnya **Active**, bisa sampai 24 jam.
+
+Belum punya domain? Lumbung tetap bisa dipakai di rumah. Jawab `n` di pertanyaan soal tunnel.
+
+## 2. Pasang Linux
+
+Kalau bingung pilih yang mana, pakai Debian 13. Ubuntu, Fedora, RHEL, AlmaLinux, Arch, dan openSUSE juga bisa. Waktu memasang Debian:
+
+- Kosongkan password root. Dengan begitu user kamu bisa memakai `sudo`.
+- Di pilihan software, pilih **SSH server** dan **standard system utilities**. Desktop nggak perlu.
+
+Memasang Linux menghapus isi disk yang dipakai. Salin dulu semua yang masih kamu butuhkan ke tempat lain.
+
+## 3. Masuk ke server
+
+Di server, `hostname -I` menampilkan alamat IP-nya. Setelah itu kamu bisa kerja dari laptop. Ganti `user` dan alamatnya dengan punya kamu:
+
+```bash
+ssh user@192.168.1.10
+```
+
+File mau disimpan di disk eksternal? [Mount disknya](/id/docs/disk) sekarang, sebelum lanjut.
+
+## 4. Jalankan script
+
+Debian atau Ubuntu yang baru dipasang mungkin belum punya `curl`:
+
+```bash
+sudo apt update && sudo apt install -y curl
+```
+
+Lalu:
+
+```bash
+curl -fLO https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/deploy/server.sh
+sudo bash server.sh
+```
+
+## 5. Jawab pertanyaannya
+
+Isi di dalam `[ ]` dipakai kalau kamu langsung tekan Enter.
+
+| Pertanyaan | Jawabannya |
+|---|---|
+| Update the system first? | Enter. Bisa makan waktu beberapa menit |
+| Set it up? (Cloudflare Tunnel) | Enter, atau `n` kalau belum punya domain |
+| Address for Lumbung | Nama baru satu tingkat di bawah domain kamu, misalnya `storage.contoh.com`. Jangan pakai nama yang sudah dipakai |
+| How do you want to run Lumbung? | `1` tanpa Docker, paling ringan. `2` kalau kamu memang sudah pakai Docker |
+| Linux user that owns your files | Enter |
+| Folder for your files | Enter, atau folder di disk eksternal, misalnya `/mnt/ssd/lumbung` |
+| Password for Lumbung | Minimal 12 karakter. Waktu diketik memang nggak kelihatan apa-apa |
+| Also open it from your home network? | `n`, kecuali kamu juga mau [membukanya di rumah tanpa internet](/id/docs/install#buka-dari-jaringan-rumah). Cuma muncul kalau tanpa Docker |
+| Update by itself every night? | Enter |
+
+## 6. Login ke Cloudflare
+
+Setelah Lumbung terpasang, script menampilkan link panjang lalu menunggu. Buka link itu di HP atau laptop, login, lalu pilih domain yang kamu pakai di alamat tadi. Setelah itu script lanjut sendiri.
+
+## 7. Selesai
+
+Di akhir muncul tulisan seperti ini. Kalau pakai Docker, alamat pertama berakhiran `8080`:
+
+```text
+==> Your server is ready
+On this server:       http://localhost:3003
+From anywhere:        https://storage.contoh.com
+```
+
+Buka alamat kedua di HP atau laptop, lalu login pakai password kamu. Tinggal dua hal lagi:
+
+1. Di dashboard Cloudflare, buka domain kamu, masuk ke **SSL/TLS → Edge Certificates**, lalu nyalakan **Always Use HTTPS**.
+2. Restart server sekali supaya memakai sistem yang sudah diupdate. Lumbung dan tunnel-nya nyala sendiri.
+
+```bash
+sudo reboot
+```
+
+Cek dari laptop. Jawabannya harus berisi `pong`:
+
+```bash
+curl https://storage.contoh.com/ping
+```
+
+Berikutnya: [cara pakai Lumbung](/id/docs/usage) dan [cara menjaganya tetap aman](/id/docs/security).
+
+## Kalau ada yang gagal
+
+Script boleh dijalankan lagi kapan saja. Pengaturan kamu nggak berubah, dan yang dikerjakan cuma yang belum selesai.
+
+| Pesan | Yang harus dilakukan |
+|---|---|
+| `sudo: command not found` | Kamu mengisi password root waktu memasang Debian. Jalankan `su -`, masuk ke folder script-nya, lalu jalankan `bash server.sh` |
+| `does not exist. Mount the disk` | Folder itu ada di disk yang belum terpasang. Lihat [Mount disk eksternal](/id/docs/disk) |
+| `not logged in to Cloudflare` | Link-nya belum dipakai atau sudah kedaluwarsa. Jalankan script lagi |
+| `could not be linked to the tunnel` | Kemungkinan nama itu sudah dipakai. Hapus DNS record-nya di Cloudflare kalau memang sudah nggak perlu, atau jalankan script lagi dengan nama lain |
+| `is not in the domain you chose` | Domain yang dipilih di langkah 6 beda. Cara memperbaikinya ada di pesan itu |
+| `It does not answer yet` | Tunggu beberapa menit. Kalau masih belum bisa, lihat `sudo journalctl -u cloudflared -n 50` |
+
+Lumbungnya sendiri yang nggak mau jalan? Lihat [Kalau ada masalah](/id/docs/troubleshooting).
