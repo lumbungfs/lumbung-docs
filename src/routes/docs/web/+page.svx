@@ -2,7 +2,7 @@
 title: Install the web
 search: Host the web interface on Vercel or Cloudflare
 description: Host the Lumbung web interface on Vercel, Cloudflare, Docker or your own laptop, while the files stay on your server.
-order: 7
+order: 8
 ---
 
 The API stays on your server, because that is where the files are. The web is only the interface, so you can host it anywhere.
