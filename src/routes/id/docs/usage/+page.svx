@@ -2,7 +2,7 @@
 title: Pemakaian sehari-hari
 search: Upload, cari, dan buka file di browser
 description: Upload, cari, dan buka file di server kamu sendiri, lewat browser atau aplikasi Android.
-order: 8
+order: 9
 ---
 
 ## Upload
