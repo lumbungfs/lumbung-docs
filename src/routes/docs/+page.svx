@@ -27,7 +27,7 @@ The API keeps a small database (SQLite) with file names, sizes and dates, so tha
 
 ## Only Linux on the server so far?
 
-One script does the rest: it updates the system, installs Lumbung with or without Docker, and can open it [away from home](/docs/cloudflare).
+One script does the rest: it updates the system, installs Lumbung with or without Docker, and can add an external disk. Another one opens it [away from home](/docs/cloudflare).
 
 ```bash
 curl -fLO https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/deploy/server.sh
