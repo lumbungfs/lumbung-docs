@@ -27,8 +27,9 @@
 
 <svelte:head><link rel="icon" href={logo} /></svelte:head>
 
-<header class="sticky top-0 z-10 border-b border-line bg-surface">
-  <div class="mx-auto flex h-15 max-w-6xl items-center gap-2 px-5 sm:px-8">
+<!-- The docs menu sticks right below it, so the line has to be part of the height. -->
+<header class="sticky top-0 z-10 h-15 border-b border-line bg-surface">
+  <div class="mx-auto flex h-full max-w-6xl items-center gap-2 px-5 sm:px-8">
     <a href={pathIn(language, '/')} class="mr-auto flex items-center gap-2 rounded-md text-[18px] font-bold tracking-[-0.025em]">
       <img src={logo} alt="" width="26" height="26" /> Lumbung
     </a>
