@@ -7,16 +7,20 @@ order: 7
 
 ## The quick way
 
-For a server that only has Linux on it. This script updates the system, installs Lumbung and sets up Cloudflare Tunnel. All you need is a Cloudflare account with your own domain in it.
+Lumbung has to run on the server already. If it does not, start with [From zero to online](/docs/start). You also need a free Cloudflare account with your own domain in it.
 
 ```bash
-curl -fLO https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/deploy/server.sh
-sudo bash server.sh
+curl -fLO https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/deploy/cloudflare.sh
+sudo bash cloudflare.sh
 ```
 
-On the way it prints a link. Open it on your phone or laptop, log in to Cloudflare and choose your domain. After that, Lumbung is at the address you typed, and only [HTTPS](#2-require-https) is left to turn on.
+The script asks for an address and prints a link. Open the link on your phone or laptop, log in to Cloudflare and choose your domain. After that, Lumbung is at the address you typed, and only [HTTPS](#2-require-https) is left to turn on. Run it again to choose another address.
 
-Is Lumbung already installed? The script keeps your settings. A tunnel that is already on the server is not changed either: the script then tells you which route to add, as in step 1.
+A tunnel that is already on the server is not changed. The script then tells you which route to add, as in step 1.
+
+### Moving to a new server
+
+Run the script on the new server and type the same address. The old DNS record still points to the old server, so the script asks `Remove the old record and create a new one?`. Answer `y`. If something else uses that address, answer `n` and choose another one, because it would stop working. You can delete the old tunnel in the Cloudflare dashboard afterwards.
 
 ## 1. Add a route to the tunnel
 
