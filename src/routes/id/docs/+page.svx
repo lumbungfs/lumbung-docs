@@ -27,7 +27,7 @@ API punya database kecil (SQLite) berisi nama, ukuran, dan tanggal file, supaya 
 
 ## Server baru berisi Linux saja?
 
-Satu script mengerjakan sisanya: update sistem, pasang Lumbung dengan atau tanpa Docker, dan kalau mau, membukanya [dari luar rumah](/id/docs/cloudflare).
+Satu script mengerjakan sisanya: update sistem, pasang Lumbung dengan atau tanpa Docker, dan kalau mau, menambah disk eksternal. Script lain membukanya [dari luar rumah](/id/docs/cloudflare).
 
 ```bash
 curl -fLO https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/deploy/server.sh
