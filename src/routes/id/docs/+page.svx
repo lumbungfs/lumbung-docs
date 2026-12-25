@@ -25,16 +25,27 @@ API punya database kecil (SQLite) berisi nama, ukuran, dan tanggal file, supaya 
 - Server Linux 64-bit, Intel/AMD atau ARM.
 - Domain di Cloudflare kalau mau dibuka dari luar rumah.
 
+## Server baru berisi Linux saja?
+
+Satu script mengerjakan sisanya: update sistem, pasang Lumbung dengan atau tanpa Docker, dan kalau mau, membukanya [dari luar rumah](/id/docs/cloudflare).
+
+```bash
+curl -fLO https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/deploy/server.sh
+sudo bash server.sh
+```
+
+Setelah itu Lumbung bisa update sendiri tiap malam.
+
 ## Pilih cara pasang
 
-Dua-duanya menjalankan program yang sama. Pilih salah satu saja.
+Kalau cuma mau pasang Lumbung, pakai salah satu halaman ini. Di awal ada script-nya, di bawahnya ada langkah manual. Dua-duanya menjalankan program yang sama. Pilih salah satu saja.
 
 | | [Tanpa Docker](/id/docs/install) | [Pakai Docker](/id/docs/docker) |
 |---|---|---|
 | Cocok kalau | Mau seringan mungkin | Mau paling cepat jadi |
-| Yang dibutuhkan | systemd | Docker dan Compose |
+| Yang dibutuhkan | systemd | Docker dan Compose. Script memasangnya kalau belum ada |
 | Web | Sudah termasuk. Bisa juga [ditaruh di Vercel atau Cloudflare](/id/docs/web) | Sudah termasuk |
-| Preview video | Pasang `ffmpeg` sendiri | Sudah termasuk |
+| Preview video | Butuh `ffmpeg`. Script memasangnya kalau distro kamu punya | Sudah termasuk |
 
 Mau simpan file di SSD atau HDD eksternal? [Mount disknya](/id/docs/disk) dulu, baru pasang Lumbung.
 
