@@ -101,7 +101,7 @@ sudo systemctl restart storage-api
 hostname -I
 ```
 
-Perintah terakhir menampilkan IP server. Dari HP atau laptop di WiFi yang sama, buka `http://IP-SERVER:3003`, misalnya `http://192.168.1.10:3003`. Kunci IP itu di pengaturan router supaya nggak berubah.
+Perintah terakhir menampilkan IP server. Dari HP atau laptop di WiFi yang sama, buka `http://IP-SERVER:3003`, misalnya `http://192.168.1.10:3003`. IP itu bisa berubah, jadi sebaiknya [dikunci](/id/docs/start#kunci-alamat-ip-server).
 
 Jalur ini tanpa HTTPS. Orang lain di WiFi yang sama bisa menyadap password, jadi pakai cuma di jaringan yang kamu percaya.
 
