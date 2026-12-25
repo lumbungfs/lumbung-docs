@@ -1,0 +1,111 @@
+---
+title: From zero to online
+search: Set up a home file server from scratch
+description: 'From an empty computer to your own file storage that opens anywhere: install Linux, run one script, and answer a few questions.'
+order: 2
+---
+
+You install Linux yourself. One script does the rest: it updates the system, installs Lumbung and opens it to you anywhere through Cloudflare Tunnel.
+
+## 1. What you need
+
+- A computer that can stay on: an old laptop, a mini PC or a VPS. 64-bit, Intel/AMD or ARM.
+- A domain of your own in a free [Cloudflare](https://dash.cloudflare.com) account. In the dashboard, choose **Onboard a domain** and replace the nameservers at the place where you bought the domain with the two that Cloudflare gives you. Wait until the domain says **Active**, which can take up to 24 hours.
+
+No domain? You can still use Lumbung at home. Answer `n` to the question about the tunnel.
+
+## 2. Install Linux
+
+Debian 13 is a good choice if you have no favourite. Ubuntu, Fedora, RHEL, AlmaLinux, Arch and openSUSE work too. While installing Debian:
+
+- Leave the root password empty. Your own user may then use `sudo`.
+- Under software selection, choose **SSH server** and **standard system utilities**. You do not need a desktop.
+
+Installing Linux erases the disk you install it on. Copy everything you want to keep somewhere else first.
+
+## 3. Log in to the server
+
+On the server, `hostname -I` shows its IP address. From then on you can work from your laptop. Replace `user` and the address with your own:
+
+```bash
+ssh user@192.168.1.10
+```
+
+Want to keep your files on an external disk? [Mount it](/docs/disk) now, before you continue.
+
+## 4. Run the script
+
+A fresh Debian or Ubuntu may not have `curl` yet:
+
+```bash
+sudo apt update && sudo apt install -y curl
+```
+
+Then:
+
+```bash
+curl -fLO https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/deploy/server.sh
+sudo bash server.sh
+```
+
+## 5. Answer the questions
+
+The value between `[ ]` is used when you just press Enter.
+
+| Question | What to answer |
+|---|---|
+| Update the system first? | Enter. This can take a few minutes |
+| Set it up? (Cloudflare Tunnel) | Enter, or `n` if you have no domain |
+| Address for Lumbung | A new name one level below your domain, such as `storage.contoh.com`. It must not be in use yet |
+| How do you want to run Lumbung? | `1` without Docker is the lightest. `2` if you already use Docker |
+| Linux user that owns your files | Enter |
+| Folder for your files | Enter, or the folder on your external disk, such as `/mnt/ssd/lumbung` |
+| Password for Lumbung | At least 12 characters. Nothing appears while you type, that is normal |
+| Also open it from your home network? | `n`, unless you also want to [open it at home without internet](/docs/install#open-it-from-your-home-network). Only asked without Docker |
+| Update by itself every night? | Enter |
+
+## 6. Log in to Cloudflare
+
+After installing Lumbung, the script shows a long link and waits. Open the link on your phone or laptop, log in, and choose the domain you used in the address. The script then continues by itself.
+
+## 7. Done
+
+At the end you see something like this. With Docker, the first address ends in `8080`:
+
+```text
+==> Your server is ready
+On this server:       http://localhost:3003
+From anywhere:        https://storage.contoh.com
+```
+
+Open the second address on your phone or laptop and log in with your password. Two things are left:
+
+1. In the Cloudflare dashboard, open your domain, go to **SSL/TLS → Edge Certificates** and turn on **Always Use HTTPS**.
+2. Restart the server once, so that it uses the updated system. Lumbung and the tunnel start by themselves.
+
+```bash
+sudo reboot
+```
+
+Check it from your laptop. The answer should contain `pong`:
+
+```bash
+curl https://storage.contoh.com/ping
+```
+
+Next: [how to use Lumbung](/docs/usage) and [how to keep it safe](/docs/security).
+
+## If something goes wrong
+
+You can run the script again at any time. It keeps your settings and only does what is still missing.
+
+| Message | What to do |
+|---|---|
+| `sudo: command not found` | You gave root a password while installing Debian. Run `su -`, go to the folder with the script, then run `bash server.sh` |
+| `does not exist. Mount the disk` | The folder is on a disk that is not mounted. See [Mount an external disk](/docs/disk) |
+| `not logged in to Cloudflare` | The link was not used or has expired. Run the script again |
+| `could not be linked to the tunnel` | The name is probably in use already. Remove that DNS record in Cloudflare if you no longer need it, or run the script again with another name |
+| `is not in the domain you chose` | You chose another domain in step 6. The message says how to fix it |
+| `It does not answer yet` | Wait a few minutes. If it still does not open, look at `sudo journalctl -u cloudflared -n 50` |
+
+Lumbung itself does not start? See [Troubleshooting](/docs/troubleshooting).
