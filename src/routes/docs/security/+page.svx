@@ -2,7 +2,7 @@
 title: Security
 search: How to secure a self-hosted file server
 description: How Lumbung protects the files on your server, what is up to you, and how to check it yourself.
-order: 10
+order: 11
 ---
 
 ## What Lumbung takes care of
