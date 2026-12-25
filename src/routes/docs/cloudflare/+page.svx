@@ -5,6 +5,19 @@ description: Open your files away from home with Cloudflare Tunnel, without open
 order: 6
 ---
 
+## The quick way
+
+For a server that only has Linux on it. This script updates the system, installs Lumbung and sets up Cloudflare Tunnel. All you need is a Cloudflare account with your own domain in it.
+
+```bash
+curl -fLO https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/deploy/server.sh
+sudo bash server.sh
+```
+
+On the way it prints a link. Open it on your phone or laptop, log in to Cloudflare and choose your domain. After that, Lumbung is at the address you typed, and only [HTTPS](#2-require-https) is left to turn on.
+
+Is Lumbung already installed? The script keeps your settings. A tunnel that is already on the server is not changed either: the script then tells you which route to add, as in step 1.
+
 ## 1. Add a route to the tunnel
 
 In the Cloudflare dashboard, open the tunnel that is already installed on your server and add one route:
