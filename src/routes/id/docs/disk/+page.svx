@@ -7,6 +7,21 @@ order: 5
 
 Di Linux, disk harus di-mount ke sebuah folder sebelum bisa dipakai. Halaman ini memakai `/mnt/ssd`. Langkahnya sama untuk SSD, HDD, maupun flashdisk.
 
+## Cara cepat
+
+Disknya harus sudah diformat. Disk baru yang masih kosong? Kerjakan langkah 1 dan 2 dulu. Setelah itu:
+
+```bash
+curl -fLO https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/deploy/disk.sh
+sudo bash disk.sh
+```
+
+Pilih disk, nama, dan foldernya. Script memberi disk itu tempat tetap, yaitu `/mnt/` ditambah namanya, yang nggak berubah walaupun server restart atau disknya pindah colokan. Setelah itu disknya dimasukkan ke Lumbung, dengan atau tanpa Docker.
+
+Script ini nggak pernah memformat atau menghapus apa pun, dan disk sistem nggak ikut ditampilkan. Kalau ada langkah yang gagal, pengaturan lama dikembalikan. Pakai Docker dan sudah punya `compose.override.yaml` sendiri? Script berhenti, dan kamu [tambah disknya sendiri](/id/docs/docker#menambah-disk).
+
+Lebih suka manual? Ikuti semua langkah di bawah.
+
 ## 1. Cari disknya
 
 Colok disk, lalu jalankan:
@@ -160,6 +175,13 @@ Jangan langsung dicabut. Matikan Lumbung dulu, lalu lepas disknya:
 ```bash
 sudo systemctl stop storage-api    # atau: docker compose down
 sudo umount /mnt/ssd
+```
+
+Dicolok lagi waktu server masih nyala? Mount dulu, lalu nyalakan Lumbung. Kalau server restart, ini jalan sendiri:
+
+```bash
+sudo mount -a
+sudo systemctl start storage-api    # atau: docker compose up -d
 ```
 
 ## Kalau gagal
