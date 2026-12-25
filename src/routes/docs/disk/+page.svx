@@ -7,6 +7,21 @@ order: 5
 
 On Linux, a disk has to be mounted on a folder before you can use it. This page uses `/mnt/ssd`. The steps are the same for an SSD, a hard drive or a USB stick.
 
+## The quick way
+
+The disk needs a file system already. A new, empty disk? Do steps 1 and 2 first. Then:
+
+```bash
+curl -fLO https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/deploy/disk.sh
+sudo bash disk.sh
+```
+
+Choose your disk, a name and a folder. The script gives the disk a fixed place, `/mnt/` followed by the name, which stays the same after a restart or in another port. It then adds the disk to Lumbung, with or without Docker.
+
+It never formats or erases anything, and leaves out the disk of the system. If a step fails, it puts the settings back. With Docker and your own `compose.override.yaml`, it stops and you [add the disk yourself](/docs/docker#add-a-disk).
+
+Prefer to do it by hand? Then follow every step below.
+
 ## 1. Find the disk
 
 Plug in the disk, then run:
@@ -160,6 +175,13 @@ Do not just pull it out. Stop Lumbung first, then unmount the disk. With Docker,
 ```bash
 sudo systemctl stop storage-api    # atau: docker compose down
 sudo umount /mnt/ssd
+```
+
+Plugged it in again while the server is on? Mount it, then start Lumbung. After a restart of the server this happens by itself:
+
+```bash
+sudo mount -a
+sudo systemctl start storage-api    # atau: docker compose up -d
 ```
 
 ## If it fails
