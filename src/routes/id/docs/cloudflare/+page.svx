@@ -7,16 +7,20 @@ order: 7
 
 ## Cara cepat
 
-Untuk server yang baru berisi Linux saja. Script ini mengupdate sistem, memasang Lumbung, dan menyiapkan Cloudflare Tunnel. Kamu cuma perlu akun Cloudflare yang sudah berisi domain kamu.
+Lumbung harus sudah jalan di server. Kalau belum, mulai dari [Dari nol sampai online](/id/docs/start). Kamu juga butuh akun Cloudflare gratis yang sudah berisi domain kamu.
 
 ```bash
-curl -fLO https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/deploy/server.sh
-sudo bash server.sh
+curl -fLO https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/deploy/cloudflare.sh
+sudo bash cloudflare.sh
 ```
 
-Di tengah jalan muncul sebuah link. Buka di HP atau laptop, login ke Cloudflare, lalu pilih domain kamu. Setelah itu Lumbung ada di alamat yang kamu ketik, tinggal nyalakan [HTTPS](#2-wajibkan-https).
+Script menanyakan alamat, lalu menampilkan link. Buka link itu di HP atau laptop, login ke Cloudflare, lalu pilih domain kamu. Setelah itu Lumbung ada di alamat yang kamu ketik, tinggal nyalakan [HTTPS](#2-wajibkan-https). Mau ganti alamat? Jalankan lagi.
 
-Lumbung sudah terpasang? Pengaturan kamu nggak berubah. Tunnel yang sudah ada di server juga nggak diubah: script akan menampilkan rute yang perlu kamu tambah, seperti di langkah 1.
+Tunnel yang sudah ada di server nggak diubah. Script akan menampilkan rute yang perlu kamu tambah, seperti di langkah 1.
+
+### Pindah ke server baru
+
+Jalankan script di server baru dan ketik alamat yang sama. DNS record lama masih mengarah ke server lama, jadi script bertanya `Remove the old record and create a new one?`. Jawab `y`. Kalau alamat itu masih dipakai hal lain, jawab `n` lalu pilih alamat lain, karena yang lama bakal berhenti jalan. Tunnel lama boleh dihapus di dashboard Cloudflare setelahnya.
 
 ## 1. Tambah rute di tunnel
 
