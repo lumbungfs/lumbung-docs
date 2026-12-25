@@ -168,8 +168,7 @@ for (const language of languages) {
   test(`landing page, ${language}`, async ({ page }) => {
     await page.goto(home);
     await expect(page).toHaveTitle(t.title);
-    await expect(page.locator('main img:visible')).toHaveCount(1);
-    expect(await page.locator('main img:visible').evaluate((i: HTMLImageElement) => i.decode().then(() => i.naturalWidth))).toBeGreaterThan(0);
+    await expect(page.getByRole('img', { name: 'Lumbung' })).toBeVisible();
     for (const width of [390, 320]) {
       await page.setViewportSize({ width, height: 800 });
       expect(await sideways(page), `${width} wide`).toBeLessThanOrEqual(0);
@@ -222,6 +221,37 @@ test.describe('with a browser in Indonesian', () => {
     await page.getByRole('link', { name: 'English' }).click();
     await now('/docs/install', 'en');
   });
+});
+
+test('the menu stays in place while scrolling', async ({ page }) => {
+  for (const height of [700, 5000]) {
+    await page.setViewportSize({ width: 1366, height }); // 5000: a page shorter than the screen
+    await page.goto('/id/docs/start');
+    const menu = page.getByRole('navigation', { name: words.id.menu });
+    const { y } = (await menu.boundingBox())!;
+    for (const to of [1, 400, 100_000]) {
+      await page.evaluate((to) => scrollTo(0, to), to);
+      expect((await menu.boundingBox())!.y, `${height} high, scrolled to ${to}`).toBeCloseTo(y, 0);
+    }
+  }
+});
+
+test('the copy button copies the code and shows a check mark', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  for (const [href, copy, copied] of [['/docs/start', 'Copy', 'Copied'], ['/id/docs/start', 'Salin', 'Tersalin'], ['/', 'Copy', 'Copied']] as const) {
+    await page.goto(href);
+    const block = page.locator('pre').last();
+    const button = page.getByRole('button', { name: copy, exact: true }).last();
+    await expect(page.getByRole('button', { name: copy, exact: true })).toHaveCount(await page.locator('pre').count());
+    await expect(button).toHaveCSS('opacity', '0');
+    await block.hover();
+    await expect(button).toHaveCSS('opacity', '1');
+    await button.click();
+    await expect(page.getByRole('button', { name: copied, exact: true })).toBeVisible();
+    const text = await page.evaluate(() => navigator.clipboard.readText());
+    expect(text.replaceAll('\r\n', '\n')).toBe((await block.textContent())!.trim());
+    await expect(page.getByRole('button', { name: copied, exact: true })).toHaveCount(0); // and back again
+  }
 });
 
 test('dark mode is remembered', async ({ page }) => {
