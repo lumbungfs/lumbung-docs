@@ -1,18 +1,18 @@
 ---
 title: Dari nol sampai online
 search: Cara bikin file server sendiri dari nol
-description: 'Dari komputer kosong sampai punya penyimpanan file yang bisa dibuka dari mana saja: pasang Linux, jalankan satu script, jawab beberapa pertanyaan.'
+description: 'Dari komputer kosong sampai punya penyimpanan file sendiri: pasang Linux, jalankan satu script, jawab pertanyaannya, lalu buka dari mana saja.'
 order: 2
 ---
 
-Yang kamu pasang sendiri cuma Linux. Sisanya dikerjakan satu script: update sistem, pasang Lumbung, lalu membukanya dari mana saja lewat Cloudflare Tunnel.
+Yang kamu pasang sendiri cuma Linux. Satu script menjalankan Lumbung di rumah, lalu script kedua membukanya dari mana saja. Yang kedua nggak wajib dan bisa nanti.
 
 ## 1. Yang perlu disiapkan
 
 - Komputer yang bisa nyala terus: laptop bekas, mini PC, atau VPS. Harus 64-bit, Intel/AMD atau ARM.
-- Domain sendiri di akun [Cloudflare](https://dash.cloudflare.com) gratis. Di dashboard, pilih **Onboard a domain**, lalu di tempat kamu beli domain, ganti nameserver-nya dengan dua nameserver dari Cloudflare. Tunggu sampai statusnya **Active**, bisa sampai 24 jam.
+- Kalau mau dibuka dari luar rumah: domain sendiri di akun [Cloudflare](https://dash.cloudflare.com) gratis. Di dashboard, pilih **Onboard a domain**, lalu di tempat kamu beli domain, ganti nameserver-nya dengan dua nameserver dari Cloudflare. Tunggu sampai statusnya **Active**, bisa sampai 24 jam.
 
-Belum punya domain? Lumbung tetap bisa dipakai di rumah. Jawab `n` di pertanyaan soal tunnel.
+Belum punya domain? Lumbung tetap bisa dipakai di rumah. Lewati langkah 7.
 
 ## 2. Pasang Linux
 
@@ -31,7 +31,7 @@ Di server, `hostname -I` menampilkan alamat IP-nya. Setelah itu kamu bisa kerja 
 ssh user@192.168.1.10
 ```
 
-File mau disimpan di disk eksternal? [Mount disknya](/id/docs/disk) sekarang, sebelum lanjut.
+File mau disimpan di disk eksternal? Colok disknya sekarang.
 
 ## 4. Jalankan script
 
@@ -55,39 +55,59 @@ Isi di dalam `[ ]` dipakai kalau kamu langsung tekan Enter.
 | Pertanyaan | Jawabannya |
 |---|---|
 | Update the system first? | Enter. Bisa makan waktu beberapa menit |
-| Set it up? (Cloudflare Tunnel) | Enter, atau `n` kalau belum punya domain |
-| Address for Lumbung | Nama baru satu tingkat di bawah domain kamu, misalnya `storage.contoh.com`. Jangan pakai nama yang sudah dipakai |
+| Add an external disk for your files? | `y` kalau tadi colok disk, selain itu Enter |
 | How do you want to run Lumbung? | `1` tanpa Docker, paling ringan. `2` kalau kamu memang sudah pakai Docker |
 | Linux user that owns your files | Enter |
-| Folder for your files | Enter, atau folder di disk eksternal, misalnya `/mnt/ssd/lumbung` |
+| Folder for your files | Enter. Disk eksternal ditambahkan di sebelahnya |
 | Password for Lumbung | Minimal 12 karakter. Waktu diketik memang nggak kelihatan apa-apa |
-| Also open it from your home network? | `n`, kecuali kamu juga mau [membukanya di rumah tanpa internet](/id/docs/install#buka-dari-jaringan-rumah). Cuma muncul kalau tanpa Docker |
+| Also open it from your home network? | `y` supaya bisa dibuka dari HP dan laptop di rumah. Jalur ini [tanpa HTTPS](/id/docs/install#buka-dari-jaringan-rumah), jadi cuma untuk WiFi yang kamu percaya. Cuma muncul kalau tanpa Docker |
 | Update by itself every night? | Enter |
 
-## 6. Login ke Cloudflare
+Tadi pilih disk eksternal? Berikutnya muncul pertanyaan ini. Isi disknya nggak dihapus. Disk yang masih baru nggak muncul di daftar, karena harus [diformat](/id/docs/disk#2-format-kalau-perlu) dulu.
 
-Setelah Lumbung terpasang, script menampilkan link panjang lalu menunggu. Buka link itu di HP atau laptop, login, lalu pilih domain yang kamu pakai di alamat tadi. Setelah itu script lanjut sendiri.
+| Pertanyaan | Jawabannya |
+|---|---|
+| Which disk do you want to add? | Nomor di depan disk kamu |
+| Name in Lumbung | Enter, atau nama lain seperti `photos` |
+| Folder on the disk, or / for everything | Enter untuk folder baru `lumbung`. `/` menampilkan semua yang sudah ada di disk, tapi nggak bisa kalau pakai Docker |
 
-## 7. Selesai
+## 6. Buka di rumah
 
-Di akhir muncul tulisan seperti ini. Kalau pakai Docker, alamat pertama berakhiran `8080`:
+Kalau Lumbung sudah jalan, muncul tulisan seperti ini:
 
 ```text
-==> Your server is ready
+==> Lumbung is running
 On this server:       http://localhost:3003
-From anywhere:        https://storage.contoh.com
+From home:            http://192.168.1.10:3003 (allow port 3003 if you use a firewall)
 ```
 
-Buka alamat kedua di HP atau laptop, lalu login pakai password kamu. Tinggal dua hal lagi:
+Buka alamat di belakang `From home` dari HP atau laptop di WiFi yang sama, lalu login pakai password kamu. Kalau pakai Docker, atau tadi jawab `n`, baris itu nggak ada: Lumbung baru bisa dibuka dari server itu sendiri sampai langkah 7.
 
-1. Di dashboard Cloudflare, buka domain kamu, masuk ke **SSL/TLS → Edge Certificates**, lalu nyalakan **Always Use HTTPS**.
-2. Restart server sekali supaya memakai sistem yang sudah diupdate. Lumbung dan tunnel-nya nyala sendiri.
+Restart server sekali supaya memakai sistem yang sudah diupdate. Lumbung nyala sendiri.
 
 ```bash
 sudo reboot
 ```
 
-Cek dari laptop. Jawabannya harus berisi `pong`:
+## 7. Buka dari mana saja
+
+Langkah ini butuh domain dari langkah 1. Di server:
+
+```bash
+curl -fLO https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/deploy/cloudflare.sh
+sudo bash cloudflare.sh
+```
+
+| Pertanyaan | Jawabannya |
+|---|---|
+| Address for Lumbung | Nama satu tingkat di bawah domain kamu, misalnya `storage.contoh.com` |
+| Separate website | Enter. Cuma diisi kalau webnya juga kamu taruh di [Vercel atau Cloudflare](/id/docs/web) |
+
+Setelah itu script menampilkan link panjang lalu menunggu. Buka link itu di HP atau laptop, login, lalu pilih domain yang kamu pakai di alamat tadi.
+
+Alamatnya masih punya DNS record, misalnya dari server kamu yang lama? Script akan memberi tahu dan bertanya `Remove the old record and create a new one?`. Jawab `y` kalau yang lama sudah nggak dipakai. Kalau `n`, kamu pilih alamat lain.
+
+Di akhir muncul `Lumbung is online` dan alamat kamu. Di dashboard Cloudflare, buka domain kamu, masuk ke **SSL/TLS → Edge Certificates**, lalu nyalakan **Always Use HTTPS**. Setelah itu cek dari laptop. Jawabannya harus berisi `pong`:
 
 ```bash
 curl https://storage.contoh.com/ping
@@ -95,17 +115,45 @@ curl https://storage.contoh.com/ping
 
 Berikutnya: [cara pakai Lumbung](/id/docs/usage) dan [cara menjaganya tetap aman](/id/docs/security).
 
+## Kunci alamat IP server
+
+Router bisa memberi server alamat IP lain setelah restart. Alamat yang kamu pakai di rumah dan untuk `ssh` jadi nggak jalan lagi. Dari luar rumah nggak ada yang berubah, karena tunnel nggak bergantung ke alamat itu.
+
+**Paling bagus: kunci di router.** Di akhir, `server.sh` menampilkan alamat router, IP server, dan MAC address-nya. Buka alamat router itu di browser, cari **DHCP reservation**, **address reservation**, atau **static lease**, lalu pasangkan IP dengan MAC address-nya.
+
+**Router kamu nggak bisa? Pakai nama.** Cara ini nggak bisa bikin rusak apa pun. Di Debian atau Ubuntu:
+
+```bash
+sudo apt install -y avahi-daemon
+hostname
+```
+
+Perintah terakhir menampilkan nama server. Kalau namanya `server`, mulai sekarang pakai `http://server.local:3003` dan `ssh user@server.local`, berapa pun IP-nya. Beberapa HP Android lama nggak bisa membuka alamat `.local`.
+
+**Pilihan terakhir: IP tetap di server.** Kalau salah isi, `ssh` putus, jadi lakukan dengan layar dan keyboard tercolok ke server. Pilih alamat di luar rentang yang dibagikan router, supaya nggak ada dua perangkat dengan alamat yang sama.
+
+Di Debian tanpa desktop, buka `/etc/network/interfaces` pakai `sudo nano`, lalu ganti baris `iface enp1s0 inet dhcp` dengan ini. Sesuaikan nama kartu jaringan dan alamatnya dengan punya kamu:
+
+```text
+iface enp1s0 inet static
+    address 192.168.1.250/24
+    gateway 192.168.1.1
+```
+
+Setelah itu pastikan `/etc/resolv.conf` punya baris seperti `nameserver 192.168.1.1`, lalu restart server. Nggak ada baris `iface` seperti itu? Berarti jaringannya diatur program lain, dan dua cara pertama lebih aman.
+
 ## Kalau ada yang gagal
 
-Script boleh dijalankan lagi kapan saja. Pengaturan kamu nggak berubah, dan yang dikerjakan cuma yang belum selesai.
+Script-nya boleh dijalankan lagi kapan saja. Pengaturan kamu nggak berubah, dan yang dikerjakan cuma yang belum selesai.
 
 | Pesan | Yang harus dilakukan |
 |---|---|
 | `sudo: command not found` | Kamu mengisi password root waktu memasang Debian. Jalankan `su -`, masuk ke folder script-nya, lalu jalankan `bash server.sh` |
-| `does not exist. Mount the disk` | Folder itu ada di disk yang belum terpasang. Lihat [Mount disk eksternal](/id/docs/disk) |
-| `not logged in to Cloudflare` | Link-nya belum dipakai atau sudah kedaluwarsa. Jalankan script lagi |
-| `could not be linked to the tunnel` | Kemungkinan nama itu sudah dipakai. Hapus DNS record-nya di Cloudflare kalau memang sudah nggak perlu, atau jalankan script lagi dengan nama lain |
-| `is not in the domain you chose` | Domain yang dipilih di langkah 6 beda. Cara memperbaikinya ada di pesan itu |
-| `It does not answer yet` | Tunggu beberapa menit. Kalau masih belum bisa, lihat `sudo journalctl -u cloudflared -n 50` |
+| `There is no other disk to add` | Disknya belum tercolok, atau belum diformat. Lihat [Mount disk eksternal](/id/docs/disk) |
+| `The disk was not added` | Yang lain tetap jalan. Penyebabnya ada di baris atasnya. Setelah itu coba lagi pakai [disk.sh](/id/docs/disk#cara-cepat) |
+| `Lumbung is not running on this server` | `cloudflare.sh` butuh Lumbung yang sudah jalan. Kerjakan langkah 4 dan 5 dulu |
+| `not logged in to Cloudflare` | Link-nya belum dipakai atau sudah kedaluwarsa. Jalankan `cloudflare.sh` lagi |
+| `is not in the domain you chose` | Domain yang dipilih waktu login beda. Cara memperbaikinya ada di pesan itu |
+| `does not answer yet` | Tunggu beberapa menit. Kalau masih belum bisa, lihat `sudo journalctl -u cloudflared -n 50` |
 
 Lumbungnya sendiri yang nggak mau jalan? Lihat [Kalau ada masalah](/id/docs/troubleshooting).
