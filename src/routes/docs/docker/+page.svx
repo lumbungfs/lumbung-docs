@@ -2,7 +2,7 @@
 title: Install with Docker
 search: Self-hosted file storage with Docker Compose
 description: Run your own file storage with Docker Compose. The API and the web start right away from a ready-made image.
-order: 3
+order: 4
 ---
 
 ## The quick way
