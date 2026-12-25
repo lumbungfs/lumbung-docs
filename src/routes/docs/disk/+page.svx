@@ -16,7 +16,7 @@ curl -fLO https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/deploy/di
 sudo bash disk.sh
 ```
 
-Choose your disk, a name and a folder. The script gives the disk a fixed place, `/mnt/` followed by the name, which stays the same after a restart or in another port. It then adds the disk to Lumbung, with or without Docker.
+Choose your disk, a name and a folder. The script gives the disk a fixed place, `/mnt/` followed by the name, which stays the same after a restart or in another port. If the server already uses `/mnt` for a disk of its own, it becomes `/media/` instead. It then adds the disk to Lumbung, with or without Docker.
 
 It never formats or erases anything, and leaves out the disk of the system. If a step fails, it puts the settings back. With Docker and your own `compose.override.yaml`, it stops and you [add the disk yourself](/docs/docker#add-a-disk).
 
