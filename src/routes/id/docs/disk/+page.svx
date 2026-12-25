@@ -2,7 +2,7 @@
 title: Mount disk eksternal
 search: Cara mount HDD atau SSD eksternal di Linux
 description: Mount SSD atau HDD eksternal di Linux lewat fstab, supaya terpasang otomatis tiap server nyala.
-order: 4
+order: 5
 ---
 
 Di Linux, disk harus di-mount ke sebuah folder sebelum bisa dipakai. Halaman ini memakai `/mnt/ssd`. Langkahnya sama untuk SSD, HDD, maupun flashdisk.
