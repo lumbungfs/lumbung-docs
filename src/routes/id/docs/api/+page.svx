@@ -2,7 +2,7 @@
 title: API
 search: REST API penyimpanan file dan contoh curl
 description: 'Bikin aplikasi atau skrip sendiri di atas Lumbung: REST API untuk melihat, mencari, upload, dan download file, dengan contoh curl.'
-order: 9
+order: 10
 ---
 
 Semua jawaban berbentuk JSON, kecuali isi file. Contoh di sini memakai `$API` untuk alamat API dan `$TOKEN` untuk token login.
