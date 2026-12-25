@@ -34,7 +34,7 @@ curl -fLO https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/deploy/se
 sudo bash server.sh
 ```
 
-Lumbung can then update itself every night.
+Lumbung can then update itself every night. Never set up a server before? [From zero to online](/docs/start) explains every step.
 
 ## Choose how to install
 
