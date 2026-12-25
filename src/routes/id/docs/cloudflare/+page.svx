@@ -2,7 +2,7 @@
 title: Buka dari luar rumah
 search: Akses server rumah pakai Cloudflare Tunnel
 description: Buka file dari luar rumah pakai Cloudflare Tunnel, jadi nggak perlu buka port di router.
-order: 6
+order: 7
 ---
 
 ## Cara cepat
