@@ -2,7 +2,7 @@
 title: Pengaturan
 search: Pengaturan dan environment variable
 description: 'Penjelasan semua pengaturan Lumbung: password, folder penyimpanan, dan alamat web, dengan atau tanpa Docker.'
-order: 5
+order: 6
 ---
 
 Tanpa Docker, semuanya ada di `/etc/storage-api.env`. Setelah mengubahnya, jalankan `sudo systemctl restart storage-api`.
