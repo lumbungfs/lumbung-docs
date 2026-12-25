@@ -2,7 +2,7 @@
 title: Open it away from home
 search: Access your home server with Cloudflare Tunnel
 description: Open your files away from home with Cloudflare Tunnel, without opening a port on your router.
-order: 6
+order: 7
 ---
 
 ## The quick way
