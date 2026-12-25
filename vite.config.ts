@@ -7,7 +7,7 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   plugins: [
     tailwindcss(),
-    mdsvex({ extensions: ['.svx'], heading_ids: true, highlight: false }),
+    mdsvex({ extensions: ['.svx'], heading_ids: true, highlight: false, components: '#lib/markdown.ts' }),
     sveltekit({ adapter: adapter({ fallback: '404.html' }), extensions: ['.svelte', '.svx'] }),
   ],
 });
