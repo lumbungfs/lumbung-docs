@@ -7,6 +7,17 @@ order: 2
 
 Lebih suka container? Lihat [Pasang pakai Docker](/id/docs/docker).
 
+## Cara cepat
+
+Satu script menanyakan folder dan password, mengunduh programnya, lalu menjalankannya lewat systemd. Bisa di Debian, Ubuntu, Fedora, RHEL, AlmaLinux, Arch, dan openSUSE.
+
+```bash
+curl -fLO https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/deploy/install.sh
+sudo bash install.sh systemd
+```
+
+Jawab ya di pertanyaan terakhir supaya Lumbung [update sendiri](#update-ke-versi-baru) tiap malam. Kalau mau pasang manual, ikuti langkah di bawah.
+
 ## 1. Download
 
 Jalankan di server. Kalau `uname -m` menjawab `aarch64`, ganti `amd64` jadi `arm64`.
@@ -43,6 +54,8 @@ Kalau jawabannya berisi `pong`, API sudah jalan dan akan nyala sendiri tiap serv
 
 ## Preview video
 
+Script tadi sudah memasang `ffmpeg` kalau distro kamu punya. Kalau manual, di Debian atau Ubuntu:
+
 ```bash
 sudo apt install ffmpeg
 ```
@@ -51,7 +64,15 @@ Tanpa `ffmpeg` semuanya tetap jalan, cuma video tampil sebagai ikon.
 
 ## Update ke versi baru
 
-Download lagi seperti langkah 1, lalu:
+Pasangnya pakai script? Ini perintah updatenya. Kalau versi baru nggak menjawab, versi lama dipasang lagi:
+
+```bash
+sudo lumbung-update
+```
+
+Kalau update otomatis nyala, perintah yang sama jalan tiap malam antara jam 3 dan 4. `systemctl list-timers lumbung-update` menampilkan jadwal berikutnya, dan `journalctl -u lumbung-update` menampilkan hasilnya. Untuk menyalakan atau mematikannya, jalankan `install.sh` lagi. Pengaturan kamu nggak berubah. Ini juga bisa dipakai kalau dulu pasangnya manual.
+
+Kalau mau manual: download lagi seperti langkah 1, lalu:
 
 ```bash
 sudo install -m 755 /tmp/storage-api /usr/local/bin/storage-api
