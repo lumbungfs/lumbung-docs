@@ -5,6 +5,19 @@ description: Run your own file storage with Docker Compose. The API and the web 
 order: 3
 ---
 
+## The quick way
+
+One script installs Docker if it is missing, asks for a folder and a password, and starts Lumbung. It works on Debian, Ubuntu, Fedora, RHEL, AlmaLinux, Arch and openSUSE.
+
+```bash
+curl -fLO https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/deploy/install.sh
+sudo bash install.sh docker
+```
+
+Say yes to the last question and Lumbung [updates itself](#update-to-a-new-version) every night. Everything ends up in `~/lumbung`, the same as in the steps below.
+
+## Step by step
+
 No Docker yet? Follow the [official guide](https://docs.docker.com/engine/install/) for your distro. Make sure `docker compose version` works.
 
 ## 1. Get two files
@@ -88,6 +101,16 @@ With `create_host_path: false`, the container refuses to start when the folder d
 | `docker compose down` | Stops Lumbung. Your files are not deleted |
 
 ## Update to a new version
+
+Installed with the script? Then this updates Lumbung. If the new version does not answer, the old one is put back:
+
+```bash
+sudo lumbung-update
+```
+
+With automatic updates on, the same command runs every night between 3 and 4. `systemctl list-timers lumbung-update` shows the next time, and `journalctl -u lumbung-update` what happened. To turn it on or off, run `install.sh` again: your settings stay as they are.
+
+Installed step by step:
 
 ```bash
 cd ~/lumbung
