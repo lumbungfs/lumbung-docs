@@ -31,6 +31,14 @@ Di server, `hostname -I` menampilkan alamat IP-nya. Setelah itu kamu bisa kerja 
 ssh user@192.168.1.10
 ```
 
+Servernya laptop? Linux ikut tidur waktu layarnya ditutup, jadi Lumbung ikut mati. Supaya tetap jalan:
+
+```bash
+sudo mkdir -p /etc/systemd/logind.conf.d
+printf '[Login]\nHandleLidSwitch=ignore\n' | sudo tee /etc/systemd/logind.conf.d/lid.conf
+sudo systemctl restart systemd-logind
+```
+
 File mau disimpan di disk eksternal? Colok disknya sekarang.
 
 ## 4. Jalankan script
@@ -82,6 +90,13 @@ From home:            http://192.168.1.10:3003 (allow port 3003 if you use a fir
 ```
 
 Buka alamat di belakang `From home` dari HP atau laptop di WiFi yang sama, lalu login pakai password kamu. Kalau pakai Docker, atau tadi jawab `n`, baris itu nggak ada: Lumbung baru bisa dibuka dari server itu sendiri sampai langkah 7.
+
+Nggak kebuka? Pastikan HP nggak memakai data seluler atau WiFi tamu. Di Fedora, RHEL, dan AlmaLinux, firewall-nya sudah nyala, jadi buka dulu port-nya:
+
+```bash
+sudo firewall-cmd --permanent --add-port=3003/tcp
+sudo firewall-cmd --reload
+```
 
 Restart server sekali supaya memakai sistem yang sudah diupdate. Lumbung nyala sendiri.
 
