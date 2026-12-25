@@ -2,7 +2,7 @@
 title: Pasang pakai Docker
 search: Cara bikin cloud storage sendiri pakai Docker
 description: Bikin penyimpanan file sendiri dengan Docker Compose. API dan web langsung jalan dari image yang sudah jadi.
-order: 3
+order: 4
 ---
 
 ## Cara cepat
