@@ -2,7 +2,7 @@
 title: Keamanan
 search: Cara mengamankan file server sendiri
 description: Apa yang sudah dijaga Lumbung di server kamu, apa yang jadi bagian kamu, dan cara mengeceknya sendiri.
-order: 10
+order: 11
 ---
 
 ## Yang sudah dijaga
