@@ -101,7 +101,7 @@ sudo systemctl restart storage-api
 hostname -I
 ```
 
-The last command prints the IP address of the server. On a phone or laptop on the same WiFi, open `http://IP-SERVER:3003` with that address in place of `IP-SERVER`, for example `http://192.168.1.10:3003`. Reserve the address in your router settings so it does not change.
+The last command prints the IP address of the server. On a phone or laptop on the same WiFi, open `http://IP-SERVER:3003` with that address in place of `IP-SERVER`, for example `http://192.168.1.10:3003`. That address can change. This is how you [keep the same one](/docs/start#keep-the-same-address).
 
 This connection has no HTTPS. Other people on the same WiFi could intercept your password, so only use it on a network you trust.
 
