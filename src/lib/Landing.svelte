@@ -8,6 +8,7 @@
   let { language }: { language: Language } = $props();
 
   const github = 'https://github.com/lumbungfs';
+  const email = 'lumbungfs@rynds.my.id';
   const app = `${github}/lumbung-app/releases/latest`;
 
   const texts = {
@@ -35,6 +36,7 @@
       docker: 'the Docker guide',
       or: ', or install it',
       bare: 'without Docker',
+      contact: 'Questions or feedback? Email',
     },
     id: {
       title: 'Lumbung | Penyimpanan file self-hosted di server sendiri',
@@ -60,6 +62,7 @@
       docker: 'cara Docker',
       or: ', atau pilih',
       bare: 'tanpa Docker',
+      contact: 'Ada pertanyaan atau masukan? Email ke',
     },
   };
   const t = $derived(texts[language]);
@@ -118,5 +121,9 @@ curl -fL https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/.env.examp
 nano .env
 docker compose up -d</code></pre></Code>
     </section>
+
+    <footer class="mt-20 border-t border-line pt-6 text-[16px] leading-7 text-mute">
+      {t.contact} <a href="mailto:{email}" class="text-accent underline underline-offset-3">{email}</a>
+    </footer>
   </div>
 </main>
