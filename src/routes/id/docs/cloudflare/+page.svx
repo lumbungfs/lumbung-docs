@@ -5,6 +5,19 @@ description: Buka file dari luar rumah pakai Cloudflare Tunnel, jadi nggak perlu
 order: 6
 ---
 
+## Cara cepat
+
+Untuk server yang baru berisi Linux saja. Script ini mengupdate sistem, memasang Lumbung, dan menyiapkan Cloudflare Tunnel. Kamu cuma perlu akun Cloudflare yang sudah berisi domain kamu.
+
+```bash
+curl -fLO https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/deploy/server.sh
+sudo bash server.sh
+```
+
+Di tengah jalan muncul sebuah link. Buka di HP atau laptop, login ke Cloudflare, lalu pilih domain kamu. Setelah itu Lumbung ada di alamat yang kamu ketik, tinggal nyalakan [HTTPS](#2-wajibkan-https).
+
+Lumbung sudah terpasang? Pengaturan kamu nggak berubah. Tunnel yang sudah ada di server juga nggak diubah: script akan menampilkan rute yang perlu kamu tambah, seperti di langkah 1.
+
 ## 1. Tambah rute di tunnel
 
 Di dashboard Cloudflare, buka tunnel yang sudah terpasang di server dan tambah satu rute:
