@@ -150,22 +150,21 @@ pre {
   background: var(--color-wash);
 }
 
-/* Things that differ per theme, by class: only-light and only-dark. */
-.icon-sun,
-.only-dark {
+/* The theme button shows the other theme. */
+.icon-sun {
   display: none;
 }
 @media (prefers-color-scheme: dark) {
-  html:not([data-theme='light']) :is(.icon-sun, .only-dark) {
+  html:not([data-theme='light']) .icon-sun {
     display: block;
   }
-  html:not([data-theme='light']) :is(.icon-moon, .only-light) {
+  html:not([data-theme='light']) .icon-moon {
     display: none;
   }
 }
-html[data-theme='dark'] :is(.icon-sun, .only-dark) {
+html[data-theme='dark'] .icon-sun {
   display: block;
 }
-html[data-theme='dark'] :is(.icon-moon, .only-light) {
+html[data-theme='dark'] .icon-moon {
   display: none;
 }
