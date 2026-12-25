@@ -2,7 +2,7 @@
 title: API
 search: File storage REST API with curl examples
 description: 'Build your own app or script on top of Lumbung: a REST API to list, search, upload and download files, with curl examples.'
-order: 9
+order: 10
 ---
 
 Every answer is JSON, except the contents of files. The examples here use `$API` for the address of the API and `$TOKEN` for the login token.
