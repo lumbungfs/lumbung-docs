@@ -2,7 +2,7 @@
 title: Configuration
 search: Configuration and environment variables
 description: 'Every Lumbung setting explained: the password, the storage folders and the web address, with or without Docker.'
-order: 5
+order: 6
 ---
 
 Without Docker, everything is in `/etc/storage-api.env`. After changing it, run `sudo systemctl restart storage-api`.
