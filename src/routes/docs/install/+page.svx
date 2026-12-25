@@ -2,7 +2,7 @@
 title: Install without Docker
 search: Install a self-hosted file server on Linux
 description: 'Set up your own file server on Linux without Docker: download one program and run it with systemd.'
-order: 2
+order: 3
 ---
 
 Prefer containers? See [Install with Docker](/docs/docker).
