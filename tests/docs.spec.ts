@@ -85,7 +85,7 @@ test('no dead links, and every page links within its language', () => {
   let checked = 0;
   for (const [from, text] of html) {
     for (const [tag, link] of text.matchAll(/<a\s[^>]*?href="([^"]*)"[^>]*>/g)) {
-      if (/^https?:/.test(link!)) continue;
+      if (/^(https?|mailto):/.test(link!)) continue;
       const [path, id] = link!.split('#');
       const target = path || from;
       expect(html.has(target), `${from} links to ${link}`).toBe(true);
@@ -174,6 +174,7 @@ for (const language of languages) {
       expect(await sideways(page), `${width} wide`).toBeLessThanOrEqual(0);
     }
     await expect(page.getByRole('link', { name: 'GitHub', exact: true })).toHaveAttribute('href', github);
+    await expect(page.getByRole('link', { name: 'lumbungfs@rynds.my.id' })).toHaveAttribute('href', 'mailto:lumbungfs@rynds.my.id');
     await page.getByRole('link', { name: t.install, exact: true }).click();
     await expect(page.getByRole('heading', { name: t.choose })).toBeInViewport();
   });
