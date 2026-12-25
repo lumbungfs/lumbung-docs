@@ -2,7 +2,7 @@
 title: Troubleshooting
 search: Fix login, Docker and systemd errors
 description: Lumbung does not start or you cannot log in? Start with the log, then find the matching problem and its cause.
-order: 11
+order: 12
 ---
 
 ```bash
