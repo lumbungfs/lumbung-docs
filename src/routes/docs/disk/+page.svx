@@ -2,7 +2,7 @@
 title: Mount an external disk
 search: Mount an external drive on Linux with fstab
 description: Mount an external SSD or hard drive on Linux with fstab, so it is ready every time the server starts.
-order: 4
+order: 5
 ---
 
 On Linux, a disk has to be mounted on a folder before you can use it. This page uses `/mnt/ssd`. The steps are the same for an SSD, a hard drive or a USB stick.
