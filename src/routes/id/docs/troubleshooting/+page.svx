@@ -2,7 +2,7 @@
 title: Kalau ada masalah
 search: Mengatasi error login, Docker, dan systemd
 description: Lumbung nggak mau jalan atau nggak bisa login? Mulai dari log, lalu cocokkan dengan gejalanya.
-order: 11
+order: 12
 ---
 
 ```bash
