@@ -2,7 +2,7 @@
 title: Pasang tanpa Docker
 search: Cara pasang file server sendiri di Linux
 description: 'Bikin file server sendiri di Linux tanpa Docker: download satu program, lalu jalankan lewat systemd.'
-order: 2
+order: 3
 ---
 
 Lebih suka container? Lihat [Pasang pakai Docker](/id/docs/docker).
