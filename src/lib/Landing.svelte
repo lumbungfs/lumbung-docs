@@ -1,8 +1,7 @@
 <script lang="ts">
-  import dark from '#lib/assets/app-dark.webp';
-  import light from '#lib/assets/app-light.webp';
-
+  import Code from '#lib/Code.svelte';
   import { pathIn, site, type Language } from '#lib/language.ts';
+  import Preview from '#lib/Preview.svelte';
   import Seo from '#lib/Seo.svelte';
   import GithubLogoIcon from 'phosphor-svelte/lib/GithubLogoIcon';
 
@@ -20,8 +19,7 @@
       install: 'How to install',
       installHref: '/docs#choose-how-to-install',
       read: 'Read the docs',
-      light: 'Lumbung showing a list of documents, with the storage menu on the left',
-      dark: 'Lumbung in dark mode',
+      preview: 'Lumbung showing a list of documents, with the storage menu on the left',
       facts: [
         ['Files stay ordinary files', 'Everything is kept in ordinary folders on your disk. If you stop using Lumbung, all your files are still in place.'],
         ['With or without Docker', 'The API is a single 11 MB program. Run it directly with systemd, or use Docker Compose. The web can live on Vercel or Cloudflare.'],
@@ -46,8 +44,7 @@
       install: 'Cara pasang',
       installHref: '/id/docs#pilih-cara-pasang',
       read: 'Baca docs',
-      light: 'Tampilan Lumbung: daftar dokumen dengan menu penyimpanan di kiri',
-      dark: 'Tampilan Lumbung dalam mode gelap',
+      preview: 'Tampilan Lumbung: daftar dokumen dengan menu penyimpanan di kiri',
       facts: [
         ['File tetap file biasa', 'Isinya disimpan di folder biasa di disk kamu. Berhenti pakai Lumbung pun semua file masih di tempatnya.'],
         ['Dengan atau tanpa Docker', 'API-nya satu program 11 MB. Jalankan langsung lewat systemd, atau pakai Docker Compose. Webnya bisa di Vercel atau Cloudflare.'],
@@ -99,8 +96,7 @@
       <a href={github} class="btn-plain h-11 px-5 text-[15px]"><GithubLogoIcon size={19} /> GitHub</a>
     </div>
 
-    <img src={light} alt={t.light} width="1280" height="720" fetchpriority="high" class="only-light mt-14 h-auto w-full rounded-xl border border-line" />
-    <img src={dark} alt={t.dark} width="1280" height="720" loading="lazy" class="only-dark mt-14 h-auto w-full rounded-xl border border-line" />
+    <Preview label={t.preview} {language} />
 
     <dl class="mt-20 grid gap-x-14 gap-y-9 sm:grid-cols-2">
       {#each t.facts as [name, text, href, link] (name)}
@@ -117,10 +113,10 @@
     <section class="mt-20 max-w-2xl">
       <h2 class="text-[26px] font-semibold tracking-[-0.025em]">{t.stepsHeading}</h2>
       <p class="mt-2 text-[16px] leading-7 text-mute">{t.steps} <a href={pathIn(language, '/docs/docker')} class="text-accent underline underline-offset-3">{t.docker}</a>{t.or} <a href={pathIn(language, '/docs/install')} class="text-accent underline underline-offset-3">{t.bare}</a>.</p>
-      <pre class="mt-5"><code>curl -fLO https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/compose.yaml
+      <Code><pre class="mt-5"><code>curl -fLO https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/compose.yaml
 curl -fL https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/.env.example -o .env
 nano .env
-docker compose up -d</code></pre>
+docker compose up -d</code></pre></Code>
     </section>
   </div>
 </main>
