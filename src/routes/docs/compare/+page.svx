@@ -2,7 +2,7 @@
 title: Compare with others
 search: A File Browser and Nextcloud alternative
 description: Looking for a File Browser or Nextcloud alternative? See what Lumbung does, what it leaves out, and how to move your files.
-order: 12
+order: 13
 ---
 
 Lumbung only does files, for one person or one household. If that is all you need, it is a small and light choice. If you need more, one of the others may suit you better.
