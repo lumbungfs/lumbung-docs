@@ -31,6 +31,14 @@ On the server, `hostname -I` shows its IP address. From then on you can work fro
 ssh user@192.168.1.10
 ```
 
+Is the server a laptop? Linux goes to sleep when you close the lid, and Lumbung stops with it. To keep it running:
+
+```bash
+sudo mkdir -p /etc/systemd/logind.conf.d
+printf '[Login]\nHandleLidSwitch=ignore\n' | sudo tee /etc/systemd/logind.conf.d/lid.conf
+sudo systemctl restart systemd-logind
+```
+
 Want to keep files on an external disk? Plug it in now.
 
 ## 4. Run the script
@@ -82,6 +90,13 @@ From home:            http://192.168.1.10:3003 (allow port 3003 if you use a fir
 ```
 
 Open the address after `From home` on a phone or laptop on the same WiFi and log in with your password. With Docker, or if you answered `n`, there is no such line: Lumbung then only opens on the server itself until step 7.
+
+It does not open? Check that the phone is not on mobile data or a guest WiFi. On Fedora, RHEL and AlmaLinux the firewall is already on, so open the port first:
+
+```bash
+sudo firewall-cmd --permanent --add-port=3003/tcp
+sudo firewall-cmd --reload
+```
 
 Restart the server once, so that it uses the updated system. Lumbung starts by itself.
 
