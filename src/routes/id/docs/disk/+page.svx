@@ -16,7 +16,7 @@ curl -fLO https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/deploy/di
 sudo bash disk.sh
 ```
 
-Pilih disk, nama, dan foldernya. Script memberi disk itu tempat tetap, yaitu `/mnt/` ditambah namanya, yang nggak berubah walaupun server restart atau disknya pindah colokan. Setelah itu disknya dimasukkan ke Lumbung, dengan atau tanpa Docker.
+Pilih disk, nama, dan foldernya. Script memberi disk itu tempat tetap, yaitu `/mnt/` ditambah namanya, yang nggak berubah walaupun server restart atau disknya pindah colokan. Kalau server sudah memakai `/mnt` untuk disknya sendiri, tempatnya jadi `/media/`. Setelah itu disknya dimasukkan ke Lumbung, dengan atau tanpa Docker.
 
 Script ini nggak pernah memformat atau menghapus apa pun, dan disk sistem nggak ikut ditampilkan. Kalau ada langkah yang gagal, pengaturan lama dikembalikan. Pakai Docker dan sudah punya `compose.override.yaml` sendiri? Script berhenti, dan kamu [tambah disknya sendiri](/id/docs/docker#menambah-disk).
 
