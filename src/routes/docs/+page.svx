@@ -25,16 +25,27 @@ The API keeps a small database (SQLite) with file names, sizes and dates, so tha
 - A 64-bit Linux server, Intel/AMD or ARM.
 - A domain on Cloudflare, if you want to open Lumbung away from home.
 
+## Only Linux on the server so far?
+
+One script does the rest: it updates the system, installs Lumbung with or without Docker, and can open it [away from home](/docs/cloudflare).
+
+```bash
+curl -fLO https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/deploy/server.sh
+sudo bash server.sh
+```
+
+Lumbung can then update itself every night.
+
 ## Choose how to install
 
-Both run the same program. Pick one.
+To install only Lumbung, use one of these pages. Both start with a script and also list every step. Both run the same program. Pick one.
 
 | | [Without Docker](/docs/install) | [With Docker](/docs/docker) |
 |---|---|---|
 | Good if you want | The lightest setup | The quickest setup |
-| Needs | systemd | Docker and Compose |
+| Needs | systemd | Docker and Compose. The script installs them if they are missing |
 | Web | Included. You can also [host it on Vercel or Cloudflare](/docs/web) | Included |
-| Video previews | Install `ffmpeg` yourself | Included |
+| Video previews | Needs `ffmpeg`. The script installs it if your distro has it | Included |
 
 Want to keep your files on an external SSD or hard drive? [Mount the disk](/docs/disk) first, then install Lumbung.
 
