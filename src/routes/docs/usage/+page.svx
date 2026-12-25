@@ -2,7 +2,7 @@
 title: Everyday use
 search: Upload, search and open files in the browser
 description: Upload, search and open the files on your own server, in the browser or the Android app.
-order: 8
+order: 9
 ---
 
 ## Upload
