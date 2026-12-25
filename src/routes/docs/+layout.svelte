@@ -42,7 +42,7 @@
   </ul>
 {/snippet}
 
-<div class="min-h-dvh bg-surface">
+<div class="min-h-[calc(100dvh-3.75rem)] bg-surface">
   <div class="mx-auto flex max-w-6xl flex-col px-5 sm:px-8 md:flex-row md:gap-14">
     <nav aria-label={t.docsPages} class="sticky top-15 hidden h-[calc(100dvh-3.75rem)] w-48 shrink-0 overflow-y-auto py-9 md:-ml-2.5 md:block">{@render links()}</nav>
     <details bind:this={menu} class="mt-5 rounded-lg border border-line md:hidden">
