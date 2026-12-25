@@ -34,7 +34,7 @@ curl -fLO https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/deploy/se
 sudo bash server.sh
 ```
 
-Setelah itu Lumbung bisa update sendiri tiap malam.
+Setelah itu Lumbung bisa update sendiri tiap malam. Baru pertama kali bikin server? Semua langkahnya dijelaskan di [Dari nol sampai online](/id/docs/start).
 
 ## Pilih cara pasang
 
