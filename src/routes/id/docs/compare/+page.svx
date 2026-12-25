@@ -2,7 +2,7 @@
 title: Bandingkan dengan yang lain
 search: Alternatif File Browser dan Nextcloud
 description: Lagi cari alternatif File Browser atau Nextcloud? Lihat apa yang Lumbung bisa, apa yang nggak ada, dan cara pindahnya.
-order: 12
+order: 13
 ---
 
 Lumbung cuma mengurus file, untuk satu orang atau satu rumah. Kalau butuhnya memang itu, Lumbung kecil dan ringan. Kalau butuh lebih, mungkin yang lain lebih cocok.
