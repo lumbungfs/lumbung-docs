@@ -2,7 +2,7 @@
 title: Pasang web
 search: Pasang web di Vercel atau Cloudflare
 description: Pasang web Lumbung di Vercel, Cloudflare, Docker, atau laptop sendiri. File kamu tetap di server.
-order: 7
+order: 8
 ---
 
 API tetap di server kamu, karena di situ filenya. Webnya cuma tampilan, jadi boleh ditaruh di mana saja.
