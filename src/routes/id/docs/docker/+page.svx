@@ -5,6 +5,19 @@ description: Bikin penyimpanan file sendiri dengan Docker Compose. API dan web l
 order: 3
 ---
 
+## Cara cepat
+
+Satu script memasang Docker kalau belum ada, menanyakan folder dan password, lalu menjalankan Lumbung. Bisa di Debian, Ubuntu, Fedora, RHEL, AlmaLinux, Arch, dan openSUSE.
+
+```bash
+curl -fLO https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/deploy/install.sh
+sudo bash install.sh docker
+```
+
+Jawab ya di pertanyaan terakhir supaya Lumbung [update sendiri](#update-ke-versi-baru) tiap malam. Semuanya disimpan di `~/lumbung`, sama seperti langkah di bawah.
+
+## Langkah manual
+
 Belum punya Docker? Ikuti [panduan resminya](https://docs.docker.com/engine/install/) untuk distro kamu. Pastikan `docker compose version` jalan.
 
 ## 1. Ambil dua file
@@ -88,6 +101,16 @@ services:
 | `docker compose down` | Matikan. File kamu nggak ikut terhapus |
 
 ## Update ke versi baru
+
+Pasangnya pakai script? Ini perintah updatenya. Kalau versi baru nggak menjawab, versi lama dipasang lagi:
+
+```bash
+sudo lumbung-update
+```
+
+Kalau update otomatis nyala, perintah yang sama jalan tiap malam antara jam 3 dan 4. `systemctl list-timers lumbung-update` menampilkan jadwal berikutnya, dan `journalctl -u lumbung-update` menampilkan hasilnya. Untuk menyalakan atau mematikannya, jalankan `install.sh` lagi. Pengaturan kamu nggak berubah.
+
+Kalau pasangnya manual:
 
 ```bash
 cd ~/lumbung
