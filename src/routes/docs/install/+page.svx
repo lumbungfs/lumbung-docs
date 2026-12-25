@@ -7,6 +7,17 @@ order: 2
 
 Prefer containers? See [Install with Docker](/docs/docker).
 
+## The quick way
+
+One script asks for a folder and a password, downloads the program and starts it with systemd. It works on Debian, Ubuntu, Fedora, RHEL, AlmaLinux, Arch and openSUSE.
+
+```bash
+curl -fLO https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/deploy/install.sh
+sudo bash install.sh systemd
+```
+
+Say yes to the last question and Lumbung [updates itself](#update-to-a-new-version) every night. To do everything yourself instead, follow the steps below.
+
 ## 1. Download
 
 Run this on the server. If `uname -m` answers `aarch64`, replace `amd64` with `arm64`.
@@ -43,6 +54,8 @@ If the answer contains `pong`, the API is running, and it will start by itself w
 
 ## Video previews
 
+The script installs `ffmpeg` for you if your distro has it. By hand, on Debian or Ubuntu:
+
 ```bash
 sudo apt install ffmpeg
 ```
@@ -51,7 +64,15 @@ Everything works without `ffmpeg` too, but videos show up as an icon.
 
 ## Update to a new version
 
-Download again as in step 1, then:
+Installed with the script? Then this updates Lumbung. If the new version does not answer, the old one is put back:
+
+```bash
+sudo lumbung-update
+```
+
+With automatic updates on, the same command runs every night between 3 and 4. `systemctl list-timers lumbung-update` shows the next time, and `journalctl -u lumbung-update` what happened. To turn it on or off, run `install.sh` again: your settings stay as they are. That also works if you installed Lumbung step by step.
+
+By hand: download again as in step 1, then:
 
 ```bash
 sudo install -m 755 /tmp/storage-api /usr/local/bin/storage-api
