@@ -70,6 +70,9 @@ Isi di dalam `[ ]` dipakai kalau kamu langsung tekan Enter.
 | Password for Lumbung | Minimal 12 karakter. Waktu diketik memang nggak kelihatan apa-apa |
 | Also open it from your home network? | `y` supaya bisa dibuka dari HP dan laptop di rumah. Jalur ini [tanpa HTTPS](/id/docs/install#buka-dari-jaringan-rumah), jadi cuma untuk WiFi yang kamu percaya. Cuma muncul kalau tanpa Docker |
 | Update by itself every night? | Enter |
+| Turn on the firewall? | Enter. Cuma jaringan rumah yang bisa mengakses SSH dan Lumbung. Nggak ditanya kalau pakai Docker |
+
+Enter di pertanyaan firewall memasang `ufw`, menolak koneksi masuk secara bawaan, lalu cuma membuka SSH dan Lumbung, itupun cuma untuk jaringan rumah yang terdeteksi. Tunnel Cloudflare tetap jalan karena `cloudflared` menghubungi keluar dari server. Program lain di server tetap tertutup kecuali kamu buka port-nya sendiri. Kalau pakai Docker, pertanyaan firewall dilewati.
 
 Tadi pilih disk eksternal? Berikutnya muncul pertanyaan ini. Isi disknya nggak dihapus. Disk yang masih baru nggak muncul di daftar, karena harus [diformat](/id/docs/disk#2-format-kalau-perlu) dulu.
 
@@ -86,12 +89,18 @@ Kalau Lumbung sudah jalan, muncul tulisan seperti ini:
 ```text
 ==> Lumbung is running
 On this server:       http://localhost:3003
-From home:            http://192.168.1.10:3003 (allow port 3003 if you use a firewall)
+From home:            http://192.168.1.10:3003
 ```
 
-Buka alamat di belakang `From home` dari HP atau laptop di WiFi yang sama, lalu login pakai password kamu. Kalau pakai Docker, atau tadi jawab `n`, baris itu nggak ada: Lumbung baru bisa dibuka dari server itu sendiri sampai langkah 7.
+Buka alamat di belakang `From home` dari HP atau laptop di WiFi yang sama, lalu login pakai password kamu. Kalau pertanyaan firewall dijawab iya, port itu sudah terbuka untuk jaringan rumah. Kalau pakai Docker atau tadi jawab `n`, baris itu nggak ada: Lumbung baru bisa dibuka dari server itu sendiri sampai langkah 7.
 
-Nggak kebuka? Pastikan HP nggak memakai data seluler atau WiFi tamu. Di Fedora, RHEL, dan AlmaLinux, firewall-nya sudah nyala, jadi buka dulu port-nya:
+Nggak kebuka? Pastikan HP nggak memakai data seluler atau WiFi tamu. Firewall dari installer cuma mengizinkan SSH dan Lumbung dari jaringan rumah yang terdeteksi, jadi cek `sudo ufw status verbose`. Kalau jaringanmu beda, tambahkan:
+
+```bash
+sudo ufw allow from 192.168.1.0/24 to any port 3003 proto tcp
+```
+
+Di Fedora, RHEL, dan AlmaLinux, firewall-nya sudah nyala dari sananya, jadi kalau `ufw` gagal disetel, buka port-nya di situ:
 
 ```bash
 sudo firewall-cmd --permanent --add-port=3003/tcp
