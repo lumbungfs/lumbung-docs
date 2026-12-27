@@ -50,7 +50,7 @@ The API also sends `http://` visitors to `https://`, but it is better to stop th
 
 ## 3. Close the direct way in
 
-Make sure `APP_HOST=localhost` is set, see [Configuration](/docs/configuration). The API can then only be reached through the tunnel. Skip this if you also want to [open it from your home network](/docs/install#open-it-from-your-home-network). With Docker, the standard `compose.yaml` already takes care of it.
+Make sure `APP_HOST=localhost` is set, see [Configuration](/docs/configuration). The API can then only be reached through the tunnel. The tunnel works with the firewall on because `cloudflared` connects out to Cloudflare, so do not disable `ufw` or forward a port on your router. Skip this if you also want to [open it from your home network](/docs/install#open-it-from-your-home-network). With Docker, the standard `compose.yaml` already takes care of it.
 
 ## 4. Open the web
 
