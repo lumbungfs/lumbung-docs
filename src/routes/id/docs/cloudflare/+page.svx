@@ -50,7 +50,7 @@ API juga mengalihkan pengunjung `http://` ke `https://`, tapi lebih baik sudah b
 
 ## 3. Tutup jalur langsung
 
-Pastikan `APP_HOST=localhost` di [Pengaturan](/id/docs/configuration). Dengan begitu API cuma bisa dicapai lewat tunnel. Lewati kalau kamu mau [buka dari jaringan rumah](/id/docs/install#buka-dari-jaringan-rumah) juga. Kalau pakai Docker, `compose.yaml` bawaan sudah menutupnya.
+Pastikan `APP_HOST=localhost` di [Pengaturan](/id/docs/configuration). Dengan begitu API cuma bisa dicapai lewat tunnel. Tunnel tetap jalan walaupun firewall nyala karena `cloudflared` menghubungi Cloudflare dari dalam, jadi jangan matikan `ufw` atau buka port forwarding di router. Lewati kalau kamu mau [buka dari jaringan rumah](/id/docs/install#buka-dari-jaringan-rumah) juga. Kalau pakai Docker, `compose.yaml` bawaan sudah menutupnya.
 
 ## 4. Buka webnya
 
