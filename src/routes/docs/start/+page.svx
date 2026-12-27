@@ -70,6 +70,9 @@ The value between `[ ]` is used when you just press Enter.
 | Password for Lumbung | At least 12 characters. Nothing appears while you type, that is normal |
 | Also open it from your home network? | `y` to open it on your phone and laptop at home. This has [no HTTPS](/docs/install#open-it-from-your-home-network), so only on WiFi you trust. Only asked without Docker |
 | Update by itself every night? | Enter |
+| Turn on the firewall? | Enter. Only your home network can reach SSH and Lumbung. Not asked with Docker |
+
+Enter on the firewall question installs `ufw`, refuses incoming connections by default, and opens only SSH and Lumbung, and only for the home network it detects. Cloudflare Tunnel keeps working because `cloudflared` connects out from the server. Other programs on the server stay closed unless you open their port yourself. With Docker, the firewall question is skipped.
 
 Did you choose an external disk? Then these follow. Nothing on the disk is erased. A brand new disk is not in the list, because it has to be [formatted](/docs/disk#2-format-it-if-needed) first.
 
@@ -86,12 +89,18 @@ When Lumbung runs, you see something like this:
 ```text
 ==> Lumbung is running
 On this server:       http://localhost:3003
-From home:            http://192.168.1.10:3003 (allow port 3003 if you use a firewall)
+From home:            http://192.168.1.10:3003
 ```
 
-Open the address after `From home` on a phone or laptop on the same WiFi and log in with your password. With Docker, or if you answered `n`, there is no such line: Lumbung then only opens on the server itself until step 7.
+Open the address after `From home` on a phone or laptop on the same WiFi and log in with your password. With the firewall question answered yes, these ports are already open for your home network. With Docker, or if you answered `n`, there is no such line: Lumbung then only opens on the server itself until step 7.
 
-It does not open? Check that the phone is not on mobile data or a guest WiFi. On Fedora, RHEL and AlmaLinux the firewall is already on, so open the port first:
+It does not open? Check that the phone is not on mobile data or a guest WiFi. The installer's firewall only allows SSH and Lumbung from the home network it detected, so check `sudo ufw status verbose`. If your network is different, add it:
+
+```bash
+sudo ufw allow from 192.168.1.0/24 to any port 3003 proto tcp
+```
+
+On Fedora, RHEL and AlmaLinux the firewall is already on from the start, so if `ufw` could not be configured, open the port there:
 
 ```bash
 sudo firewall-cmd --permanent --add-port=3003/tcp
