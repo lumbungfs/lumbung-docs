@@ -14,15 +14,17 @@ order: 11
 - API cuma bisa mengakses folder di `STORAGE_MOUNTS`. Alamat seperti `../../etc` ditolak.
 - HTML dan SVG yang di-upload nggak pernah dijalankan browser, cuma bisa di-download.
 - systemd atau Docker membatasi API supaya cuma bisa menulis ke folder penyimpanan dan cache-nya.
+- Tanpa Docker, installer menyalakan `ufw`: koneksi masuk ditolak secara bawaan, lalu cuma SSH dan Lumbung yang dibuka, itupun cuma untuk jaringan rumahmu.
 - File di browser disimpan sebagai cache pribadi, dan nggak pernah disimpan Cloudflare.
 
 ## Bagian kamu
 
 1. Pakai password panjang yang nggak dipakai di tempat lain. Cuma itu yang menjaga file kamu dari internet.
 2. Tanpa Docker, set `APP_HOST=localhost`, kecuali kamu memang mau [buka dari jaringan rumah](/id/docs/install#buka-dari-jaringan-rumah). Pakai Docker, biarkan `127.0.0.1` di bagian `ports`. Lihat [Pengaturan](/id/docs/configuration).
-3. Nyalakan **Always Use HTTPS** di Cloudflare, lihat [Buka dari luar rumah](/id/docs/cloudflare).
-4. Update ke versi baru sesekali, karena tambalan keamanan ikut dari sana.
-5. Buat cadangan. Lumbung bukan backup.
+3. Biarkan firewall tetap nyala. `sudo ufw status verbose` menunjukkan apa yang terbuka. Buka port cuma untuk jaringan rumah, misalnya `sudo ufw allow from 192.168.1.0/24 to any port 8000 proto tcp`, dan hapus aturan yang sudah nggak dipakai. Jangan buka program tanpa password, walaupun lewat tunnel.
+4. Nyalakan **Always Use HTTPS** di Cloudflare, lihat [Buka dari luar rumah](/id/docs/cloudflare).
+5. Update ke versi baru sesekali, karena tambalan keamanan ikut dari sana.
+6. Buat cadangan. Lumbung bukan backup.
 
 ## Cek sendiri
 
