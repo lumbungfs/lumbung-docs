@@ -14,15 +14,17 @@ order: 11
 - The API can only reach the folders in `STORAGE_MOUNTS`. Addresses such as `../../etc` are refused.
 - Uploaded HTML and SVG files are never run by the browser, they can only be downloaded.
 - systemd or Docker limits the API, so it can only write to the storage folders and its own cache.
+- Without Docker, the installer turns on `ufw`: incoming connections are refused by default, and only SSH and Lumbung are opened, only for your home network.
 - Files in the browser are stored as a private cache, and Cloudflare never stores them.
 
 ## What is up to you
 
 1. Use a long password that you use nowhere else. It is the only thing between your files and the internet.
 2. Without Docker, set `APP_HOST=localhost`, unless you do want to [open it from your home network](/docs/install#open-it-from-your-home-network). With Docker, keep `127.0.0.1` in the `ports` section. See [Configuration](/docs/configuration).
-3. Turn on **Always Use HTTPS** in Cloudflare, see [Open it away from home](/docs/cloudflare).
-4. Update to a new version now and then, because that is how you get security fixes.
-5. Make backups. Lumbung is not a backup.
+3. Keep the firewall on. `sudo ufw status verbose` shows what is open. Open ports only for your home network, such as `sudo ufw allow from 192.168.1.0/24 to any port 8000 proto tcp`, and remove rules you no longer need. Never expose a program without a password, even through a tunnel.
+4. Turn on **Always Use HTTPS** in Cloudflare, see [Open it away from home](/docs/cloudflare).
+5. Update to a new version now and then, because that is how you get security fixes.
+6. Make backups. Lumbung is not a backup.
 
 ## Check it yourself
 
