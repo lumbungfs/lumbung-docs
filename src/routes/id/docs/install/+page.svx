@@ -16,7 +16,7 @@ curl -fLO https://raw.githubusercontent.com/lumbungfs/lumbung-api/main/deploy/in
 sudo bash install.sh systemd
 ```
 
-Jawab ya di pertanyaan terakhir supaya Lumbung [update sendiri](#update-ke-versi-baru) tiap malam. Kalau mau pasang manual, ikuti langkah di bawah.
+Jawab ya di pertanyaan update malam dan Lumbung [update sendiri](#update-ke-versi-baru) tiap malam. Pertanyaan berikutnya menyalakan `ufw`, jadi SSH dan Lumbung cuma bisa diakses dari jaringan rumahmu; tekan Enter untuk menerima. Instalasi Docker melewati pertanyaan firewall. Kalau mau pasang manual, ikuti langkah di bawah.
 
 ## 1. Download
 
@@ -102,6 +102,14 @@ hostname -I
 ```
 
 Perintah terakhir menampilkan IP server. Dari HP atau laptop di WiFi yang sama, buka `http://IP-SERVER:3003`, misalnya `http://192.168.1.10:3003`. IP itu bisa berubah, jadi sebaiknya [dikunci](/id/docs/start#kunci-alamat-ip-server).
+
+Firewall dari installer membuka port `3003`, dan SSH (`22`), cuma untuk jaringan rumah yang terdeteksi. Kalau jaringanmu berubah, tambahkan yang baru:
+
+```bash
+sudo ufw allow from 192.168.1.0/24 to any port 3003 proto tcp
+```
+
+Tunnel Cloudflare tetap jalan karena `cloudflared` menghubungi keluar dari server. Program lain butuh aturan sendiri, misalnya `sudo ufw allow from 192.168.1.0/24 to any port 8000 proto tcp`.
 
 Jalur ini tanpa HTTPS. Orang lain di WiFi yang sama bisa menyadap password, jadi pakai cuma di jaringan yang kamu percaya.
 
